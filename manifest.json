@@ -1,0 +1,25 @@
+{
+  "name": "App Bar de Bolso VIP — 54 Drinks de Bar em Casa",
+  "short_name": "Bar de Bolso",
+  "description": "App Web Interativo: 54 drinks com até 5 ingredientes de mercado, filtro de geladeira, lista automática e modo preparo rápido em até 3 min.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050505",
+  "theme_color": "#FF4500",
+  "icons": [
+    {
+      "src": "./img/app_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./img/app_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

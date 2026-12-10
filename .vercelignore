@@ -1,0 +1,6 @@
+*.pdf
+bonus-pdfs/
+previews/
+__pycache__/
+*.pyc
+*.py

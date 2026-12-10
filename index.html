@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>App Bar de Bolso VIP — 54 Drinks em Casa</title>
+
+  <!-- PWA Manifest & Meta -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FF4500" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bar de Bolso" />
+  <link rel="apple-touch-icon" href="img/app_icon_192.png" />
+  <link rel="icon" type="image/png" href="img/app_icon_192.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            surface: '#111111',
+            surfaceLight: '#181818',
+            accent: '#FF4500',
+            accentHover: '#e03d00',
+            warmCream: '#ffe0e0',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Iconify Icons -->
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      background-color: #050505;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-pill.active {
+      background-color: #FF4500;
+      color: #ffffff;
+      border-color: #FF4500;
+      box-shadow: 0 4px 20px rgba(255, 69, 0, 0.35);
+    }
+    .bnav-item.active {
+      color: #FF4500;
+      font-weight: 700;
+    }
+    .chip-active {
+      background-color: #FF4500 !important;
+      color: #ffffff !important;
+      border-color: #FF4500 !important;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 30px rgba(255, 69, 0, 0.35); transform: scale(1); }
+      50% { box-shadow: 0 0 55px rgba(255, 69, 0, 0.65); transform: scale(1.03); }
+    }
+    .intro-glow { animation: pulseGlow 2.4s infinite ease-in-out; }
+  </style>
+</head>
+<body class="min-h-screen pb-24 lg:pb-12 flex flex-col bg-obsidian text-white">
+
+  <!-- ======================================================== -->
+  <!-- SPLASH SCREEN NATIVO DARK LUXURY                         -->
+  <!-- ======================================================== -->
+  <div id="app-intro-splash" class="fixed inset-0 z-[100] bg-gradient-to-b from-[#050505] via-[#110805] to-[#050505] flex flex-col justify-between items-center px-6 py-10 select-none transition-all duration-500 cursor-pointer" onclick="closeAppIntro()">
+    <div class="pt-4 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#FF4500] animate-ping"></span>
+      <span class="text-[10px] font-mono font-bold tracking-widest uppercase text-[#ffe0e0] bg-white/5 border border-[#FF4500]/30 px-3 py-1 rounded-full">
+        PACK ANFITRIÃO PRO VIP · EDIÇÃO 2026
+      </span>
+    </div>
+
+    <div class="flex flex-col items-center text-center max-w-sm my-auto">
+      <div class="relative mb-6">
+        <div class="absolute -inset-3 bg-[#FF4500]/30 rounded-3xl blur-xl animate-pulse"></div>
+        <div class="relative w-28 h-28 rounded-3xl p-1 bg-gradient-to-tr from-[#FF4500] via-[#181818] to-[#ffe0e0] intro-glow">
+          <img src="img/app_icon_192.png" onerror="this.src='img/cat_01_classicos_bar.webp'" alt="App Bar de Bolso" class="w-full h-full rounded-[22px] object-cover bg-[#050505]" />
+        </div>
+      </div>
+      <h2 class="font-serif text-3xl font-bold text-white tracking-tight">App Bar de Bolso</h2>
+      <div class="mt-2 inline-flex items-center gap-1.5 bg-[#FF4500]/15 border border-[#FF4500]/40 px-3 py-1 rounded-full text-xs font-mono text-[#ffe0e0]">
+        <iconify-icon icon="lucide:sparkles" class="text-[#FF4500]"></iconify-icon>
+        <span>54 DRINKS · ZERO COQUETELEIRA</span>
+      </div>
+      <p class="text-xs text-gray-400 mt-3 leading-relaxed">
+        Drinks de R$ 45 em casa por R$ 5 a R$ 10 usando o que você já tem no mercado.
+      </p>
+    </div>
+
+    <div class="w-full max-w-xs space-y-2 pb-4">
+      <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden p-0.5 border border-white/10">
+        <div id="intro-progress-bar" class="h-full bg-gradient-to-r from-[#FF4500] to-[#ffe0e0] rounded-full transition-all duration-300" style="width:20%"></div>
+      </div>
+      <div class="flex justify-between text-[11px] font-mono text-gray-400">
+        <span id="intro-status-text">Preparando gelo &amp; medidas...</span>
+        <span id="intro-pct-text" class="text-white font-bold">20%</span>
+      </div>
+      <button onclick="closeAppIntro(); event.stopPropagation();" class="w-full text-center text-[10px] font-mono uppercase tracking-widest text-gray-500 hover:text-white pt-1">
+        Tocar para entrar ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- TOP APP BAR STICKY                                       -->
+  <!-- ======================================================== -->
+  <header class="sticky top-0 z-40 bg-[#050505]/95 backdrop-blur-md border-b border-white/10 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <img src="img/app_icon_192.png" onerror="this.src='img/cat_01_classicos_bar.webp'" alt="Bar de Bolso" class="w-10 h-10 rounded-xl border border-[#FF4500]/40 object-cover bg-[#111111]" />
+        <div>
+          <h1 class="font-serif text-base sm:text-lg font-bold text-white leading-tight flex items-center gap-1.5">
+            Bar de Bolso <span class="bg-[#FF4500] text-white text-[9px] font-mono px-1.5 py-0.5 rounded uppercase">VIP</span>
+          </h1>
+          <p class="text-[11px] text-gray-400 -mt-0.5">54 Drinks • Até 5 Itens • ≤ 3 Min</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="pwa-install-btn" class="bg-[#FF4500] hover:bg-[#e03d00] text-white text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-lg shadow-[#FF4500]/25 active:scale-95 transition-all">
+          <iconify-icon icon="lucide:download" class="text-sm"></iconify-icon>
+          <span class="hidden sm:inline">Instalar App</span>
+          <span class="sm:hidden">Instalar</span>
+        </button>
+        <button onclick="switchTab('tab-lista')" class="relative bg-[#111111] border border-white/15 hover:border-[#FF4500] text-white text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5">
+          <iconify-icon icon="lucide:shopping-bag" class="text-sm text-[#FF4500]"></iconify-icon>
+          <span class="font-mono" id="header-list-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra Escala de Copos -->
+    <div class="max-w-6xl mx-auto mt-2.5 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="text-[11px] text-gray-400 font-mono flex items-center gap-1.5">
+        <iconify-icon icon="lucide:users" class="text-[#FF4500]"></iconify-icon>
+        Multiplicar Medidas:
+      </span>
+      <div class="flex items-center gap-1 bg-[#111111] p-0.5 rounded-lg border border-white/10">
+        <button onclick="setScale(1)" id="scale-btn-1" class="scale-btn px-2.5 py-1 rounded-md font-mono font-bold text-[11px] bg-[#FF4500] text-white">1x</button>
+        <button onclick="setScale(2)" id="scale-btn-2" class="scale-btn px-2.5 py-1 rounded-md font-mono font-bold text-[11px] text-gray-300">2x</button>
+        <button onclick="setScale(4)" id="scale-btn-4" class="scale-btn px-2.5 py-1 rounded-md font-mono font-bold text-[11px] text-gray-300">4x</button>
+        <button onclick="setScale(8)" id="scale-btn-8" class="scale-btn px-2.5 py-1 rounded-md font-mono font-bold text-[11px] text-gray-300">8x</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- TOP NAVIGATION PILLS (DESKTOP + TABLET + MOBILE)         -->
+  <!-- ======================================================== -->
+  <nav class="max-w-6xl mx-auto px-4 py-3 w-full">
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+      <button onclick="switchTab('tab-drinks')" class="tab-pill active px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/15 bg-[#111111] text-gray-200 whitespace-nowrap flex items-center gap-1.5">
+        <iconify-icon icon="lucide:glass-water"></iconify-icon>
+        <span>54 Drinks &amp; Geladeira</span>
+      </button>
+      <button onclick="switchTab('tab-lista')" class="tab-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/15 bg-[#111111] text-gray-200 whitespace-nowrap flex items-center gap-1.5">
+        <iconify-icon icon="lucide:list-checks"></iconify-icon>
+        <span>Lista Automática &amp; Economia</span>
+      </button>
+      <button onclick="switchTab('tab-bonus')" class="tab-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/15 bg-[#111111] text-gray-200 whitespace-nowrap flex items-center gap-1.5">
+        <iconify-icon icon="lucide:gift"></iconify-icon>
+        <span>3 Bônus Interativos</span>
+      </button>
+      <button onclick="switchTab('tab-cardapio')" class="tab-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/15 bg-[#111111] text-gray-200 whitespace-nowrap flex items-center gap-1.5">
+        <iconify-icon icon="lucide:sparkles"></iconify-icon>
+        <span>Cardápio da Casa</span>
+      </button>
+      <button onclick="switchTab('tab-pdfs')" class="tab-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/15 bg-[#111111] text-gray-200 whitespace-nowrap flex items-center gap-1.5">
+        <iconify-icon icon="lucide:file-text"></iconify-icon>
+        <span>PDF Backup &amp; Bônus</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================== -->
+  <!-- MAIN CONTENT                                             -->
+  <!-- ======================================================== -->
+  <main class="max-w-6xl mx-auto px-4 w-full flex-1 space-y-6">
+
+    <!-- ==================== TAB 1: DRINKS & FILTROS ==================== -->
+    <section id="tab-drinks" class="tab-panel space-y-5">
+
+      <!-- Painel de Busca + Filtro Geladeira + Ocasião -->
+      <div class="bg-[#111111] border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <iconify-icon icon="lucide:search" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-base"></iconify-icon>
+            <input id="search-input" type="text" oninput="applyFilters()" placeholder="Buscar drink ou ingrediente (ex: Moscow Mule, Gin, Maracujá)..." class="w-full bg-[#181818] border border-white/15 focus:border-[#FF4500] rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none" />
+          </div>
+          <button onclick="toggleOnlyFavs()" id="btn-only-favs" class="px-4 py-2.5 rounded-xl border border-white/15 bg-[#181818] text-xs font-semibold text-gray-300 flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <iconify-icon icon="lucide:star" class="text-[#FF4500]"></iconify-icon>
+            <span>Favoritos (<span id="fav-count">0</span>)</span>
+          </button>
+        </div>
+
+        <!-- Filtro por Ocasião -->
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-widest text-[#FF4500] mb-2">01 · Filtrar por Ocasião / Clima</div>
+          <div class="flex flex-wrap gap-1.5" id="occasion-chips"></div>
+        </div>
+
+        <!-- Filtro por Categoria -->
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-widest text-[#FF4500] mb-2">02 · Filtrar por Categoria (6 Categorias)</div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="category-chips"></div>
+        </div>
+
+        <!-- Filtro O que eu tenho na geladeira -->
+        <div class="pt-3 border-t border-white/10">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF4500] block">03 · "O Que Eu Tenho na Geladeira"</span>
+              <span class="text-xs text-gray-400">Toque nos itens que você já tem em casa para ver os drinks possíveis agora:</span>
+            </div>
+            <button onclick="clearFridge()" id="btn-clear-fridge" class="hidden text-[11px] font-mono text-[#ffe0e0] underline flex-shrink-0">Limpar (<span id="fridge-selected-count">0</span>)</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="fridge-chips"></div>
+        </div>
+      </div>
+
+      <!-- Status Bar Resultados -->
+      <div class="flex items-center justify-between text-xs text-gray-400 px-1">
+        <span>Exibindo <strong class="text-white font-mono" id="results-count">54</strong> receitas padronizadas</span>
+        <span class="font-mono text-[11px] text-[#ffe0e0]" id="scale-status-label">Escala: 1x (Porção Individual)</span>
+      </div>
+
+      <!-- Grid de Receitas -->
+      <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+    </section>
+
+    <!-- ==================== TAB 2: LISTA AUTOMÁTICA & ECONOMIA ==================== -->
+    <section id="tab-lista" class="tab-panel hidden space-y-6">
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Lista de Compras Automática -->
+        <div class="bg-[#111111] border border-white/10 rounded-2xl p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF4500]">1 TOQUE · SEM ESQUECER NADA</span>
+              <h2 class="font-serif text-xl font-bold text-white">Lista de Compras Automática</h2>
+              <p class="text-xs text-gray-400 mt-0.5">Adicione drinks no catálogo para montar sua lista organizada por corredor.</p>
+            </div>
+            <button onclick="clearShoppingList()" class="text-[11px] font-mono text-gray-400 hover:text-white border border-white/15 px-2.5 py-1.5 rounded-lg">Limpar</button>
+          </div>
+
+          <div id="selected-drinks-pills" class="flex flex-wrap gap-1.5"></div>
+
+          <div id="shopping-list-container" class="space-y-3"></div>
+
+          <button onclick="copyShoppingList()" class="w-full py-3 px-4 rounded-xl bg-[#FF4500] hover:bg-[#e03d00] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#FF4500]/20 active:scale-95 transition-all">
+            <iconify-icon icon="lucide:copy" class="text-base"></iconify-icon>
+            <span id="copy-list-label">Copiar Lista Completa para WhatsApp</span>
+          </button>
+        </div>
+
+        <!-- Calculadora de Economia Bar vs. Casa -->
+        <div class="bg-[#111111] border border-white/10 rounded-2xl p-5 space-y-5">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF4500]">RAIO-X DO SEU BOLSO</span>
+            <h2 class="font-serif text-xl font-bold text-white">Calculadora de Economia Real</h2>
+            <p class="text-xs text-gray-400 mt-0.5">Compare quanto você economiza preparando em casa vs. pedindo no bar.</p>
+          </div>
+
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <label class="font-semibold text-gray-200">Quantos drinks você/amigos tomam por semana?</label>
+                <span class="font-mono font-bold text-[#FF4500]" id="calc-val-qtd">6 drinks</span>
+              </div>
+              <input type="range" id="calc-qtd" min="2" max="30" value="6" oninput="updateEconomyCalc()" class="w-full accent-[#FF4500]" />
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <label class="font-semibold text-gray-200">Preço médio do drink no bar da sua cidade:</label>
+                <span class="font-mono font-bold text-white" id="calc-val-bar">R$ 42</span>
+              </div>
+              <input type="range" id="calc-bar" min="28" max="65" value="42" oninput="updateEconomyCalc()" class="w-full accent-[#FF4500]" />
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <label class="font-semibold text-gray-200">Custo médio por copo em casa (App Bar de Bolso):</label>
+                <span class="font-mono font-bold text-emerald-400" id="calc-val-casa">R$ 7,00</span>
+              </div>
+              <input type="range" id="calc-casa" min="4" max="12" step="0.5" value="7" oninput="updateEconomyCalc()" class="w-full accent-[#FF4500]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/10">
+            <div class="bg-[#181818] border border-red-500/25 rounded-xl p-3 text-center">
+              <span class="text-[10px] font-mono uppercase text-red-400 block">Gasto Mensal no Bar</span>
+              <strong class="font-mono text-lg text-white" id="res-bar-mes">R$ 1.008</strong>
+            </div>
+            <div class="bg-[#181818] border border-emerald-500/25 rounded-xl p-3 text-center">
+              <span class="text-[10px] font-mono uppercase text-emerald-400 block">Gasto Mensal em Casa</span>
+              <strong class="font-mono text-lg text-emerald-400" id="res-casa-mes">R$ 168</strong>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-r from-[#FF4500] to-[#d63800] rounded-2xl p-4 text-center space-y-1 shadow-xl">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-white/90">Economia Líquida no Mês</span>
+            <div class="font-serif text-3xl font-bold text-white" id="res-eco-mes">R$ 840</div>
+            <div class="text-xs font-mono text-[#ffe0e0]" id="res-eco-ano">Equivale a R$ 10.080 economizados por ano</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 3: 3 BÔNUS INTERATIVOS ==================== -->
+    <section id="tab-bonus" class="tab-panel hidden space-y-5">
+
+      <div>
+        <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF4500]">INCLUSO NO PACK VIP</span>
+        <h2 class="font-serif text-2xl font-bold text-white">Seus 3 Bônus Práticos Interativos</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- BÔNUS 1: CONVERSOR DE MEDIDAS CASEIRAS -->
+        <div class="bg-[#111111] border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+          <img src="img/bonus_01_medidas_caseiras.webp" alt="Medidas Caseiras" class="w-full h-40 object-cover" />
+          <div class="p-5 space-y-4 flex-1">
+            <div>
+              <span class="text-[10px] font-mono text-[#FF4500] uppercase">BÔNUS 01 · SEM DOSADOR</span>
+              <h3 class="font-serif text-lg font-bold text-white">Conversor ML ↔ Cozinha</h3>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-gray-400">Volume da receita:</span>
+                <strong class="font-mono text-[#FF4500]" id="conv-ml-label">50 ml</strong>
+              </div>
+              <input type="range" id="conv-ml" min="5" max="200" step="5" value="50" oninput="updateMeasureConv()" class="w-full accent-[#FF4500]" />
+            </div>
+            <div class="bg-[#181818] border border-white/10 rounded-xl p-3 space-y-2 text-xs">
+              <div class="flex justify-between"><span class="text-gray-400">Colher de sopa (15 ml):</span><strong class="font-mono text-white" id="conv-colher">3,3 colheres</strong></div>
+              <div class="flex justify-between"><span class="text-gray-400">Copo americano (190 ml):</span><strong class="font-mono text-[#ffe0e0]" id="conv-copo">~1/4 de copo</strong></div>
+              <div class="flex justify-between"><span class="text-gray-400">Colher de chá (5 ml):</span><strong class="font-mono text-white" id="conv-cha">10 colheres</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BÔNUS 2: BUSCADOR DE SUBSTITUIÇÕES INTELIGENTES -->
+        <div class="bg-[#111111] border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+          <img src="img/bonus_02_substituicoes.webp" alt="Substituições Inteligentes" class="w-full h-40 object-cover" />
+          <div class="p-5 space-y-3 flex-1">
+            <div>
+              <span class="text-[10px] font-mono text-[#FF4500] uppercase">BÔNUS 02 · SALVA-NOITE</span>
+              <h3 class="font-serif text-lg font-bold text-white">Substituições Inteligentes</h3>
+            </div>
+            <select id="sub-select" onchange="showSubstitution()" class="w-full bg-[#181818] border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+              <option value="siciliano">Faltou Limão Siciliano</option>
+              <option value="tonica">Faltou Água Tônica</option>
+              <option value="xarope">Faltou Xarope Simples</option>
+              <option value="bitter">Faltou Bitter / Angostura</option>
+              <option value="cointreau">Faltou Licor de Laranja / Triple Sec</option>
+              <option value="groselha">Faltou Groselha / Grenadine</option>
+              <option value="ginger">Faltou Ginger Ale / Ginger Beer</option>
+              <option value="espumante">Faltou Espumante Brut</option>
+              <option value="hortela">Faltou Hortelã Fresca</option>
+            </select>
+            <div id="sub-result" class="bg-[#181818] border border-[#FF4500]/30 rounded-xl p-3.5 text-xs space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- BÔNUS 3: CHECKLIST DO ANFITRIÃO EXPRESS -->
+        <div class="bg-[#111111] border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+          <img src="img/bonus_03_checklist_anfitriao.webp" alt="Checklist do Anfitrião" class="w-full h-40 object-cover" />
+          <div class="p-5 space-y-3 flex-1">
+            <div>
+              <span class="text-[10px] font-mono text-[#FF4500] uppercase">BÔNUS 03 · PLANEJAMENTO</span>
+              <h3 class="font-serif text-lg font-bold text-white">Checklist do Anfitrião</h3>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setHostSize(2)" id="host-btn-2" class="host-btn py-1.5 rounded-lg text-[11px] font-mono font-bold bg-[#FF4500] text-white">2 Pessoas</button>
+              <button onclick="setHostSize(6)" id="host-btn-6" class="host-btn py-1.5 rounded-lg text-[11px] font-mono font-bold bg-[#181818] text-gray-300 border border-white/10">6 Amigos</button>
+              <button onclick="setHostSize(12)" id="host-btn-12" class="host-btn py-1.5 rounded-lg text-[11px] font-mono font-bold bg-[#181818] text-gray-300 border border-white/10">12 Amigos</button>
+            </div>
+            <div id="host-quantities" class="bg-[#181818] border border-white/10 rounded-xl p-3 text-xs space-y-1"></div>
+            <div id="host-checklist" class="space-y-1.5 text-xs pt-1"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 4: CARDÁPIO DA CASA (OVER-DELIVERY) ==================== -->
+    <section id="tab-cardapio" class="tab-panel hidden space-y-5">
+      <div class="bg-[#111111] border border-[#FF4500]/35 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF4500]">BÔNUS EXTRA NO APP VIP</span>
+            <h2 class="font-serif text-2xl font-bold text-white">Cardápio da Casa (Para Seus Convidados)</h2>
+            <p class="text-xs text-gray-400">Selecione até 6 drinks com o que você tem em casa e mostre esta tela bonita na mesa para seus convidados escolherem o pedido.</p>
+          </div>
+          <button onclick="openGuestMenuFullscreen()" class="bg-[#FF4500] hover:bg-[#e03d00] text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 whitespace-nowrap">
+            <iconify-icon icon="lucide:maximize-2"></iconify-icon>
+            <span>Abrir Modo Cardápio</span>
+          </button>
+        </div>
+
+        <div id="guest-menu-preview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PDFs & BACKUP ==================== -->
+    <section id="tab-pdfs" class="tab-panel hidden space-y-5">
+      <div>
+        <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF4500]">ARQUIVOS OFFLINE PARA IMPRESSÃO</span>
+        <h2 class="font-serif text-2xl font-bold text-white">Backup Completo + 3 Bônus em PDF</h2>
+        <p class="text-xs text-gray-400 mt-1">Baixe os guias completos para consultar mesmo sem internet ou imprimir para a cozinha.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#111111] border border-[#FF4500]/40 rounded-2xl p-5 flex items-center gap-4">
+          <img src="img/capa_completo.webp" onerror="this.src='img/cat_01_classicos_bar.webp'" alt="Backup 54 Drinks" class="w-20 h-28 object-cover rounded-xl border border-white/15 flex-shrink-0" />
+          <div class="space-y-2">
+            <span class="text-[10px] font-mono bg-[#FF4500]/20 text-[#FF4500] px-2 py-0.5 rounded">BACKUP COMPLETO VIP</span>
+            <h3 class="font-serif text-base font-bold text-white">Guia Completo: 54 Drinks (PDF)</h3>
+            <p class="text-[11px] text-gray-400">Todas as 54 receitas, tabela de medidas e comparativo Bar vs. Casa.</p>
+            <a href="https://api.pkata.online/download/deliverables/1796925468941_BarDeBolso_Guia_Completo_54_Drinks_Backup_VIP.pdf" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center gap-1.5 bg-[#FF4500] hover:bg-[#e03d00] text-white text-xs font-semibold px-3.5 py-2 rounded-xl">
+              <iconify-icon icon="lucide:download"></iconify-icon> Baixar PDF (54 Drinks)
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 rounded-2xl p-5 space-y-3">
+          <span class="text-[10px] font-mono text-[#ffe0e0]">OS 3 BÔNUS EM PDF INDIVIDUAL</span>
+          <div class="space-y-2 text-xs">
+            <a href="https://api.pkata.online/download/deliverables/1796925470842_BarDeBolso_Bonus_01_Medidas_Caseiras_Sem_Dosador.pdf" target="_blank" rel="noopener noreferrer" download class="flex items-center justify-between p-3 rounded-xl bg-[#181818] border border-white/10 hover:border-[#FF4500] transition-colors">
+              <span><strong>Bônus 01:</strong> Medidas Caseiras Sem Dosador</span>
+              <iconify-icon icon="lucide:download" class="text-[#FF4500] text-base"></iconify-icon>
+            </a>
+            <a href="https://api.pkata.online/download/deliverables/1796925482084_BarDeBolso_Bonus_02_Substituicoes_Inteligentes.pdf" target="_blank" rel="noopener noreferrer" download class="flex items-center justify-between p-3 rounded-xl bg-[#181818] border border-white/10 hover:border-[#FF4500] transition-colors">
+              <span><strong>Bônus 02:</strong> Substituições Inteligentes</span>
+              <iconify-icon icon="lucide:download" class="text-[#FF4500] text-base"></iconify-icon>
+            </a>
+            <a href="https://api.pkata.online/download/deliverables/1796925485501_BarDeBolso_Bonus_03_Checklist_Anfitriao_Express.pdf" target="_blank" rel="noopener noreferrer" download class="flex items-center justify-between p-3 rounded-xl bg-[#181818] border border-white/10 hover:border-[#FF4500] transition-colors">
+              <span><strong>Bônus 03:</strong> Checklist do Anfitrião Express</span>
+              <iconify-icon icon="lucide:download" class="text-[#FF4500] text-base"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: MODO PREPARO RÁPIDO (TELA LIMPA NA COZINHA)       -->
+  <!-- ======================================================== -->
+  <div id="quick-prep-modal" class="fixed inset-0 z-[80] bg-[#050505] hidden flex-col overflow-y-auto">
+    <div class="sticky top-0 z-10 bg-[#050505]/95 backdrop-blur-md border-b border-white/15 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="bg-[#FF4500] text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-full">⚡ MODO PREPARO RÁPIDO</span>
+        <span class="text-xs font-mono text-gray-400" id="qp-scale-badge">1x</span>
+      </div>
+      <button onclick="closeQuickPrep()" class="bg-[#181818] border border-white/20 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1">
+        <span>Fechar</span>
+        <iconify-icon icon="lucide:x"></iconify-icon>
+      </button>
+    </div>
+
+    <div class="max-w-2xl mx-auto w-full p-5 sm:p-8 space-y-6 flex-1">
+      <div class="space-y-2">
+        <div class="text-xs font-mono text-[#FF4500]" id="qp-cat"></div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight" id="qp-title"></h2>
+        <div class="flex flex-wrap gap-3 pt-1 text-xs font-mono text-[#ffe0e0]">
+          <span class="bg-[#111111] border border-white/10 px-3 py-1 rounded-lg" id="qp-copo"></span>
+          <span class="bg-[#111111] border border-white/10 px-3 py-1 rounded-lg" id="qp-utensilio"></span>
+          <span class="bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 px-3 py-1 rounded-lg" id="qp-cost"></span>
+        </div>
+      </div>
+
+      <!-- Cronômetro 3 Minutos -->
+      <div class="bg-[#111111] border border-[#FF4500]/40 rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase text-[#FF4500] block">TIMER DE BANCADA (META ≤ 3 MIN)</span>
+          <div class="font-mono text-3xl font-bold text-white" id="qp-timer-display">03:00</div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="toggleQpTimer()" id="qp-timer-btn" class="bg-[#FF4500] hover:bg-[#e03d00] text-white text-xs font-bold px-4 py-2.5 rounded-xl">Iniciar</button>
+          <button onclick="resetQpTimer()" class="bg-[#181818] border border-white/15 text-gray-300 text-xs font-semibold px-3 py-2.5 rounded-xl">Zerar</button>
+        </div>
+      </div>
+
+      <!-- Ingredientes em Fonte Grande -->
+      <div class="bg-[#111111] border border-white/15 rounded-2xl p-5 space-y-3">
+        <div class="text-xs font-mono uppercase tracking-widest text-[#FF4500]">1. Separe os Ingredientes (Medidas Caseiras)</div>
+        <ul id="qp-ingredients" class="space-y-2.5 text-sm sm:text-base"></ul>
+      </div>
+
+      <!-- Passo a Passo em 3 Etapas Grandes -->
+      <div class="space-y-3">
+        <div class="text-xs font-mono uppercase tracking-widest text-[#FF4500]">2. Siga as 3 Etapas (Toque para Marcar)</div>
+        <div id="qp-steps" class="space-y-3"></div>
+      </div>
+
+      <!-- Dica & Troca -->
+      <div class="bg-[#111111] border border-white/10 rounded-2xl p-4 text-xs sm:text-sm space-y-2 text-gray-300">
+        <div><strong class="text-[#ffe0e0]">💡 Dica do Anfitrião:</strong> <span id="qp-tip"></span></div>
+        <div><strong class="text-[#ffe0e0]">🔄 Sem algum item?</strong> <span id="qp-sub"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: CARDÁPIO DA CASA FULLSCREEN (PARA CONVIDADOS)     -->
+  <!-- ======================================================== -->
+  <div id="guest-menu-modal" class="fixed inset-0 z-[85] bg-[#050505] hidden flex-col overflow-y-auto p-6 sm:p-10">
+    <div class="max-w-3xl mx-auto w-full space-y-6">
+      <div class="flex items-center justify-between border-b border-[#FF4500]/50 pb-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-[#FF4500]">CARTA DA NOITE · BAR DA CASA</span>
+          <h2 class="font-serif text-3xl font-bold text-white">Escolha Seu Drink</h2>
+        </div>
+        <button onclick="document.getElementById('guest-menu-modal').classList.add('hidden')" class="bg-[#181818] border border-white/15 text-white px-4 py-2 rounded-xl text-xs font-semibold">Voltar ao App ✕</button>
+      </div>
+      <div id="guest-menu-fullscreen-items" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM NAVIGATION BAR (FIXA MOBILE)                      -->
+  <!-- ======================================================== -->
+  <nav class="fixed bottom-0 left-0 right-0 z-50 bg-[#050505]/95 backdrop-blur-md border-t border-white/15 py-2 px-2 lg:hidden select-none">
+    <div class="max-w-md mx-auto flex items-center justify-around text-center">
+      <button onclick="switchTab('tab-drinks')" id="bnav-tab-drinks" class="bnav-item active flex flex-col items-center gap-0.5 text-[10px] text-gray-400 w-16">
+        <iconify-icon icon="lucide:glass-water" class="text-lg"></iconify-icon>
+        <span>Drinks</span>
+      </button>
+      <button onclick="switchTab('tab-lista')" id="bnav-tab-lista" class="bnav-item flex flex-col items-center gap-0.5 text-[10px] text-gray-400 w-16">
+        <iconify-icon icon="lucide:shopping-bag" class="text-lg"></iconify-icon>
+        <span>Lista</span>
+      </button>
+      <button onclick="switchTab('tab-bonus')" id="bnav-tab-bonus" class="bnav-item flex flex-col items-center gap-0.5 text-[10px] text-gray-400 w-16">
+        <iconify-icon icon="lucide:gift" class="text-lg"></iconify-icon>
+        <span>Bônus</span>
+      </button>
+      <button onclick="switchTab('tab-cardapio')" id="bnav-tab-cardapio" class="bnav-item flex flex-col items-center gap-0.5 text-[10px] text-gray-400 w-16">
+        <iconify-icon icon="lucide:sparkles" class="text-lg"></iconify-icon>
+        <span>Cardápio</span>
+      </button>
+      <button onclick="switchTab('tab-pdfs')" id="bnav-tab-pdfs" class="bnav-item flex flex-col items-center gap-0.5 text-[10px] text-gray-400 w-16">
+        <iconify-icon icon="lucide:file-text" class="text-lg"></iconify-icon>
+        <span>PDFs</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL / GUIA DE INSTALAÇÃO IPHONE (IOS) -->
+  <div id="ios-install-modal" class="fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm hidden items-end sm:items-center justify-center p-4">
+    <div class="bg-[#111111] border-2 border-[#FF4500] rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+      <h3 class="font-serif text-lg font-bold text-white">Instalar no iPhone (Safari)</h3>
+      <p class="text-xs text-gray-400">Deixe o App Bar de Bolso na tela inicial para abrir em 1 toque:</p>
+      <div class="bg-[#181818] rounded-2xl p-4 text-left text-xs space-y-3 border border-white/10">
+        <div>1. Toque no botão <strong>Compartilhar</strong> na barra inferior do Safari.</div>
+        <div>2. Role para baixo e toque em <strong>"Adicionar à Tela de Início"</strong>.</div>
+      </div>
+      <button id="ios-modal-close" class="w-full bg-[#FF4500] text-white font-bold text-xs py-3 rounded-xl">Entendi!</button>
+    </div>
+  </div>
+
+  <script>
+    const DB = {"projeto": "App Bar de Bolso — 50+ Drinks de Bar em Casa com até 5 Ingredientes", "versao": "2026.1", "regras_padrao": {"max_ingredientes": 5, "tempo_max_minutos": 3, "sem_coqueteleira_profissional": true, "medidas_caseiras_obrigatorias": true}, "categorias": [{"id": "cat_01", "numero": 1, "nome": "Clássicos de Bar Reimaginados", "subtitulo": "Os ícones de R$ 40–55 da carta do bar adaptados para fazer no copo em casa", "imagem": "img/cat_01_classicos_bar.webp"}, {"id": "cat_02", "numero": 2, "nome": "Drinks Refrescantes com Gin", "subtitulo": "Aromáticos, leves e fotogênicos com frutas frescas e ervas de mercado", "imagem": "img/cat_02_gin_refrescante.webp"}, {"id": "cat_03", "numero": 3, "nome": "Vodka, Rum e Tequila", "subtitulo": "Clássicos tropicais e de festa com equilíbrio perfeito entre doce e cítrico", "imagem": "img/cat_03_vodka_rum_tequila.webp"}, {"id": "cat_04", "numero": 4, "nome": "Drinks Cremosos e Sobremesa", "subtitulo": "Textura aveludada batida no pote com tampa — sem coqueteleira", "imagem": "img/cat_04_cremosos_sobremesa.webp"}, {"id": "cat_05", "numero": 5, "nome": "Sem Álcool / Mocktails Sofisticados", "subtitulo": "Visual e complexidade de coquetelaria para quem não bebe ou vai dirigir", "imagem": "img/cat_05_mocktails_sem_alcool.webp"}, {"id": "cat_06", "numero": 6, "nome": "Drinks de Jarrão (6 a 10 Amigos)", "subtitulo": "Clericot, sangrias e jarras para servir a galera de uma só vez", "imagem": "img/cat_06_jarrao_clericot.webp"}], "receitas": [{"id": "drink-01", "numero": 1, "categoria_id": "cat_01", "categoria_nome": "Clássicos de Bar Reimaginados", "plano_start": true, "nome": "Caipirinha de Limão com Rapadura", "subtitulo": "Doçura caramelizada brasileira que corta a acidez na medida exata", "ocasioes": ["Churrasco", "Esquenta com amigos"], "copo": "Copo Baixo / Americano (300 ml)", "utensilio": "Copo e Colher (ou cabo de colher de pau)", "tempo_min": 3, "rendimento": "1 copo (300 ml)", "custo_bar": 35.0, "custo_casa": 4.9, "tags_geladeira": ["cachaça", "limão taiti", "rapadura", "gelo"], "ingredientes": [{"chave": "cachaça", "nome": "Cachaça prata ou ouro", "medida_caseira": "1/3 de copo americano", "ml_g": "60 ml", "qtd": 60, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Limão Taiti fresco", "medida_caseira": "1 unidade em 4 partes", "ml_g": "1 unid.", "qtd": 1, "un": "un", "corredor": "Hortifruti"}, {"chave": "rapadura", "nome": "Rapadura raspada (ou açúcar mascavo)", "medida_caseira": "1 colher de sopa cheia", "ml_g": "20 g", "qtd": 20, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "Até a boca do copo", "ml_g": "6 a 8 cubos", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Corte as pontas do limão, parta em 4 gomos sem o miolo branco central e coloque no copo com a rapadura raspada.", "Pressione suavemente com o cabo de uma colher apenas 4 vezes para extrair o suco sem esmagar a casca (evita amargor).", "Encha o copo de gelo até a borda, despeje a cachaça e misture de baixo para cima por 10 segundos."], "dica_anfitriao": "Raspar a rapadura com faca faz ela derreter em segundos em contato com o suco cítrico.", "substituicao": "Sem rapadura? Use 1 colher de sopa de açúcar demerara ou mascavo."}, {"id": "drink-02", "numero": 2, "categoria_id": "cat_01", "categoria_nome": "Clássicos de Bar Reimaginados", "plano_start": true, "nome": "Mojito Express de Mercado", "subtitulo": "Refrescância cubana direta no copo, sem precisar de socador profissional", "ocasioes": ["Churrasco", "Esquenta com amigos", "Encontro a dois"], "copo": "Copo Alto / Long Drink (350 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (350 ml)", "custo_bar": 38.0, "custo_casa": 6.2, "tags_geladeira": ["rum branco", "limão taiti", "hortelã", "açúcar", "água com gás", "gelo"], "ingredientes": [{"chave": "rum branco", "nome": "Rum branco", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Suco de limão Taiti espremido", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Açúcar refinado (ou xarope simples)", "medida_caseira": "1 colher de sopa rasa", "ml_g": "15 g", "qtd": 15, "un": "g", "corredor": "Mercearia"}, {"chave": "hortelã", "nome": "Folhas de hortelã fresca", "medida_caseira": "8 a 10 folhas", "ml_g": "1 ramo", "qtd": 10, "un": "folhas", "corredor": "Hortifruti"}, {"chave": "água com gás", "nome": "Água com gás bem gelada", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}], "passos": ["Bata as folhas de hortelã entre as palmas das mãos para liberar o aroma e coloque no fundo do copo com o açúcar e o suco de limão.", "Mexa com uma colher por 10 segundos até dissolver o açúcar, sem rasgar as folhas.", "Encha o copo de gelo, adicione o rum, complete com água com gás e dê 1 mexida suave de baixo para cima."], "dica_anfitriao": "Nunca triture a hortelã: apenas pressionar ou dar um tapa nas folhas libera o óleo aromático sem deixar pedacinhos escuros.", "substituicao": "Pode trocar água com gás + açúcar por refrigerante de limão (Sprite/H2OH!) reduzindo pela metade o açúcar."}, {"id": "drink-03", "numero": 3, "categoria_id": "cat_01", "categoria_nome": "Clássicos de Bar Reimaginados", "plano_start": true, "nome": "Moscow Mule Sem Caneca", "subtitulo": "O campeão de pedidos dos bares feito no copo baixo comum com toque real de gengibre", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Copo Baixo ou Vidro de Conserva (300 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (300 ml)", "custo_bar": 45.0, "custo_casa": 7.5, "tags_geladeira": ["vodka", "limão taiti", "gengibre", "água com gás", "açúcar", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Suco de limão Taiti", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Hortifruti"}, {"chave": "gengibre", "nome": "Gengibre fresco ralado (ou em rodelas finas)", "medida_caseira": "1 colher de chá cheia", "ml_g": "5 g", "qtd": 5, "un": "g", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Mel ou açúcar demerara", "medida_caseira": "1 colher de sopa rasa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Mercearia"}, {"chave": "água com gás", "nome": "Água com gás ou Ginger Ale", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}], "passos": ["Misture o gengibre ralado, o mel (ou açúcar) e o suco de limão no fundo do copo por 15 segundos para infusionar.", "Complete o copo com bastante gelo e despeje a vodka sobre o gelo.", "Finalize com a água com gás bem gelada e misture delicadamente com a colher."], "dica_anfitriao": "Quer espuma de gengibre sem sifão? Bata 2 colheres de creme de leite fresco ou chantilly de caixinha gelado com 1 colher de suco de limão e mel num pote fechado por 20s.", "substituicao": "Se usar Ginger Ale ou refrigerante de gengibre, elimine o açúcar e o gengibre."}, {"id": "drink-04", "numero": 4, "categoria_id": "cat_01", "categoria_nome": "Clássicos de Bar Reimaginados", "plano_start": true, "nome": "Fitzgerald Prático", "subtitulo": "Azedinho elegante e equilibrado que parece carta de bar speakeasy", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Copo Baixo (250 ml)", "utensilio": "Pote com tampa e gelo", "tempo_min": 2, "rendimento": "1 copo (220 ml)", "custo_bar": 44.0, "custo_casa": 7.8, "tags_geladeira": ["gin", "limão siciliano", "limão taiti", "açúcar", "campari", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin seco", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão siciliano", "nome": "Suco de limão siciliano (ou Taiti)", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Xarope simples ou açúcar dissolvido", "medida_caseira": "1,5 colher de sopa", "ml_g": "22 ml", "qtd": 22, "un": "ml", "corredor": "Mercearia"}, {"chave": "campari", "nome": "Bitter aromático (ou 1 colher de chá de Campari)", "medida_caseira": "1 colher de chá", "ml_g": "5 ml", "qtd": 5, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "6 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Em um pote de vidro com tampa e 4 cubos de gelo, coloque o gin, o suco de limão e o açúcar (ou xarope).", "Tampe bem e agite vigorosamente por 12 segundos até o pote ficar bem gelado por fora.", "Coe segurando o gelo para um copo baixo com 2 cubos novos e finalize com 1 colher de chá de Campari ou bitter por cima."], "dica_anfitriao": "Agitar no pote cria uma microespuma sedosa no topo que dá cara de coquetel profissional.", "substituicao": "Não tem bitter? Use 1 pitada mínima de cravo e canela macerados no açúcar antes de agitar."}, {"id": "drink-05", "numero": 5, "categoria_id": "cat_01", "categoria_nome": "Clássicos de Bar Reimaginados", "plano_start": true, "nome": "Aperol Spritz de Taça", "subtitulo": "O clássico alaranjado italiano em proporção 3-2-1 impossível de errar", "ocasioes": ["Encontro a dois", "Churrasco", "Esquenta com amigos"], "copo": "Taça de Vinho ou Copo Largo (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 taça (320 ml)", "custo_bar": 46.0, "custo_casa": 9.4, "tags_geladeira": ["aperol", "espumante", "água com gás", "laranja", "gelo"], "ingredientes": [{"chave": "espumante", "nome": "Espumante Brut (ou frisante seco)", "medida_caseira": "1/2 copo americano", "ml_g": "90 ml", "qtd": 90, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "aperol", "nome": "Aperol", "medida_caseira": "1/3 de copo americano", "ml_g": "60 ml", "qtd": 60, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "água com gás", "nome": "Água com gás bem gelada", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "laranja", "nome": "Meia rodela de laranja Bahia", "medida_caseira": "1 fatia", "ml_g": "1 fatia", "qtd": 1, "un": "un", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Bastante gelo", "medida_caseira": "3/4 da taça", "ml_g": "6 cubos", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encha 3/4 da taça com gelo em cubos para que a bebida não perca o gás rápido.", "Despeje primeiro o espumante gelado, depois o Aperol e por último a água com gás.", "Mergulhe a meia rodela de laranja e dê apenas 1 giro lento com a colher."], "dica_anfitriao": "Sempre coloque o Aperol depois do espumante para evitar que o licor fique acumulado no fundo.", "substituicao": "Sem espumante? Use vinho branco seco bem gelado e aumente a água com gás para 60 ml."}, {"id": "drink-06", "numero": 6, "categoria_id": "cat_01", "categoria_nome": "Clássicos de Bar Reimaginados", "plano_start": true, "nome": "Negroni Fácil 1-1-1", "subtitulo": "Partes iguais direto no copo com gelo — zero mistério, sabor intenso", "ocasioes": ["Encontro a dois"], "copo": "Copo Baixo / Old Fashioned (250 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (180 ml)", "custo_bar": 48.0, "custo_casa": 9.8, "tags_geladeira": ["gin", "campari", "vermute tinto", "laranja", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin seco", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "campari", "nome": "Campari", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "vermute tinto", "nome": "Vermute tinto doce (tipo Martini Rosso)", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "laranja", "nome": "Casca ou meia rodela de laranja", "medida_caseira": "1 unidade", "ml_g": "1 fatia", "qtd": 1, "un": "un", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos grandes", "medida_caseira": "4 a 5 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encha um copo baixo com 4 a 5 cubos de gelo para gelar as paredes do copo.", "Adicione 2 colheres de sopa de gin, 2 de Campari e 2 de vermute tinto.", "Mexa suavemente por 15 segundos com uma colher, torça a casca de laranja sobre o drink e deixe cair dentro."], "dica_anfitriao": "Para quem prefere menos amargo, troque o gin por whisky bourbon (Boulevardier) ou adicione 20 ml de água com gás.", "substituicao": "Sem vermute tinto? Use vinho do Porto tinto para uma versão mais licorosa e aveludada."}, {"id": "drink-07", "numero": 7, "categoria_id": "cat_01", "categoria_nome": "Clássicos de Bar Reimaginados", "plano_start": true, "nome": "Daiquiri Express no Pote", "subtitulo": "O clássico cítrico de Havana feito em 90 segundos no pote de vidro", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Copo Baixo ou Taça Resfriada (250 ml)", "utensilio": "Pote com tampa", "tempo_min": 2, "rendimento": "1 copo (180 ml)", "custo_bar": 38.0, "custo_casa": 5.4, "tags_geladeira": ["rum branco", "limão taiti", "açúcar", "gelo"], "ingredientes": [{"chave": "rum branco", "nome": "Rum branco", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Suco de limão Taiti fresco", "medida_caseira": "1,5 colher de sopa", "ml_g": "25 ml", "qtd": 25, "un": "ml", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Açúcar refinado (ou xarope simples)", "medida_caseira": "1 colher de sopa rasa", "ml_g": "15 g", "qtd": 15, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "5 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Coloque o suco de limão e o açúcar dentro de um pote com tampa e agite 5 segundos para dissolver.", "Adicione o rum branco e 5 cubos de gelo; tampe e agite firme por 12 segundos.", "Despeje no copo (com ou sem gelo) e decore com uma lasca fina de casca de limão."], "dica_anfitriao": "Colocar o copo no congelador 5 minutos antes deixa o drink trincando com aparência de bar de hotel.", "substituicao": "Troque o rum por cachaça prata para uma 'Caipirinha Batida' extremamente suave."}, {"id": "drink-08", "numero": 8, "categoria_id": "cat_01", "categoria_nome": "Clássicos de Bar Reimaginados", "plano_start": true, "nome": "Whisky Sour de Pote", "subtitulo": "Equilíbrio perfeito entre amadeirado, cítrico e doçura com espuma natural", "ocasioes": ["Encontro a dois"], "copo": "Copo Baixo (250 ml)", "utensilio": "Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (200 ml)", "custo_bar": 49.0, "custo_casa": 8.9, "tags_geladeira": ["whisky", "limão siciliano", "limão taiti", "açúcar", "gelo"], "ingredientes": [{"chave": "whisky", "nome": "Whisky Bourbon ou Blended", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão siciliano", "nome": "Suco de limão siciliano (ou Taiti)", "medida_caseira": "2 colheres de sopa", "ml_g": "25 ml", "qtd": 25, "un": "ml", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Açúcar ou mel", "medida_caseira": "1 colher de sopa cheia", "ml_g": "18 ml", "qtd": 18, "un": "ml", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "5 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["No pote com tampa, misture o suco de limão e o açúcar/mel até dissolver.", "Junte o whisky e 4 cubos de gelo; feche e agite com energia por 15 segundos.", "Passe apenas o líquido para um copo baixo com 2 cubos de gelo novos."], "dica_anfitriao": "Se gostar de visual clássico, jogue 1 colher de sopa de vinho tinto seco por cima usando as costas da colher (New York Sour).", "substituicao": "Use mel no lugar do açúcar se quiser notas mais quentes e aveludadas."}, {"id": "drink-09", "numero": 9, "categoria_id": "cat_01", "categoria_nome": "Clássicos de Bar Reimaginados", "plano_start": true, "nome": "Rabo de Galo Speakeasy", "subtitulo": "O patrimônio brasileiro repaginado em versão elegante de boteco chique", "ocasioes": ["Churrasco", "Encontro a dois"], "copo": "Copo Baixo (220 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (160 ml)", "custo_bar": 36.0, "custo_casa": 5.5, "tags_geladeira": ["cachaça", "vermute tinto", "laranja", "gelo"], "ingredientes": [{"chave": "cachaça", "nome": "Cachaça envelhecida (ouro)", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "vermute tinto", "nome": "Vermute tinto doce", "medida_caseira": "1,5 colher de sopa", "ml_g": "25 ml", "qtd": 25, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "laranja", "nome": "Casca de laranja (ou limão)", "medida_caseira": "1 tira", "ml_g": "1 unid.", "qtd": 1, "un": "un", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "4 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encha um copo baixo com 4 cubos grandes de gelo.", "Despeje a cachaça ouro e o vermute tinto diretamente sobre o gelo.", "Mexa por 12 segundos, aperte a casca de laranja virada para o drink para soltar os óleos e finalize com ela dentro do copo."], "dica_anfitriao": "A cachaça armazenada em madeira (amburana ou carvalho) combina perfeitamente com o doce herbal do vermute.", "substituicao": "Adicione 1 colher de chá de Campari ou Cynar se gostar de final mais seco."}, {"id": "drink-10", "numero": 10, "categoria_id": "cat_02", "categoria_nome": "Drinks Refrescantes com Gin", "plano_start": true, "nome": "Gin Tônica Aromático Clássico", "subtitulo": "Limpo, cítrico e perfumado com alecrim fresco de supermercado", "ocasioes": ["Churrasco", "Encontro a dois", "Esquenta com amigos"], "copo": "Taça Larga ou Copo Alto (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (350 ml)", "custo_bar": 39.0, "custo_casa": 7.2, "tags_geladeira": ["gin", "água tônica", "limão taiti", "alecrim", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "água tônica", "nome": "Água tônica bem gelada", "medida_caseira": "3/4 de copo americano", "ml_g": "150 ml", "qtd": 150, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Rodela de limão Taiti (ou siciliano)", "medida_caseira": "2 rodelas finas", "ml_g": "2 fatias", "qtd": 2, "un": "fatias", "corredor": "Hortifruti"}, {"chave": "alecrim", "nome": "Ramo de alecrim fresco", "medida_caseira": "1 ramo pequeno", "ml_g": "1 ramo", "qtd": 1, "un": "ramo", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Bastante gelo", "medida_caseira": "Copo quase cheio", "ml_g": "7 cubos", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encha o copo ou taça de gelo até o topo para manter a tônica estalando.", "Adicione o gin e as rodelas de limão encostadas na parede do copo.", "Despeje a tônica devagar pela lateral, bata o ramo de alecrim na mão e coloque por cima."], "dica_anfitriao": "Quanto mais gelo no copo, menos o gelo derrete — e mais tempo o gás da tônica dura.", "substituicao": "Sem alecrim? Use casca de laranja ou 3 folhas de hortelã."}, {"id": "drink-11", "numero": 11, "categoria_id": "cat_02", "categoria_nome": "Drinks Refrescantes com Gin", "plano_start": true, "nome": "Gin Tônica de Melancia Express", "subtitulo": "Leve, adocicado na medida certa e com cor vibrante para dias quentes", "ocasioes": ["Churrasco", "Esquenta com amigos"], "copo": "Taça ou Copo Alto (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (360 ml)", "custo_bar": 42.0, "custo_casa": 7.6, "tags_geladeira": ["gin", "melancia", "água tônica", "limão taiti", "hortelã", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "melancia", "nome": "Cubos de melancia sem semente", "medida_caseira": "4 cubos médios", "ml_g": "80 g", "qtd": 80, "un": "g", "corredor": "Hortifruti"}, {"chave": "limão taiti", "nome": "Suco de meio limão Taiti", "medida_caseira": "1 colher de sopa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Hortifruti"}, {"chave": "água tônica", "nome": "Água tônica gelada", "medida_caseira": "3/4 de copo americano", "ml_g": "140 ml", "qtd": 140, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "6 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["No fundo do copo, amasse levemente os cubos de melancia com uma colher junto com o suco de limão.", "Encha o copo com gelo e despeje o gin.", "Complete com a água tônica devagar e dê uma leve levantada com a colher para misturar a cor."], "dica_anfitriao": "Se tiver hortelã sobrando, 3 folhinhas no topo deixam o aroma ainda mais fresco.", "substituicao": "Pode usar suco natural de melancia pronto (60 ml) no lugar dos cubos amassados."}, {"id": "drink-12", "numero": 12, "categoria_id": "cat_02", "categoria_nome": "Drinks Refrescantes com Gin", "plano_start": true, "nome": "Gin de Maracujá com Manjericão", "subtitulo": "Agridoce tropical com toque herbal sofisticado que conquista qualquer visita", "ocasioes": ["Encontro a dois", "Churrasco", "Esquenta com amigos"], "copo": "Taça ou Copo Alto (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (350 ml)", "custo_bar": 44.0, "custo_casa": 8.1, "tags_geladeira": ["gin", "maracujá", "manjericão", "água tônica", "açúcar", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "maracujá", "nome": "Polpa de maracujá fresca com sementes", "medida_caseira": "2 colheres de sopa", "ml_g": "40 g", "qtd": 40, "un": "g", "corredor": "Hortifruti"}, {"chave": "manjericão", "nome": "Folhas de manjericão fresco", "medida_caseira": "5 folhas", "ml_g": "5 folhas", "qtd": 5, "un": "folhas", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Mel ou açúcar", "medida_caseira": "1 colher de sopa rasa", "ml_g": "15 g", "qtd": 15, "un": "g", "corredor": "Mercearia"}, {"chave": "água tônica", "nome": "Água tônica gelada", "medida_caseira": "3/4 de copo americano", "ml_g": "140 ml", "qtd": 140, "un": "ml", "corredor": "Destilados & Bebidas"}], "passos": ["Misture no fundo do copo a polpa de maracujá, o mel/açúcar e as folhas de manjericão apertadas com a mão.", "Complete com bastante gelo e adicione o gin.", "Despeje a água tônica aos poucos e misture suavemente de baixo para cima."], "dica_anfitriao": "As sementes do maracujá flutuando entre os cubos de gelo deixam o copo digno de foto.", "substituicao": "Sem manjericão? Use hortelã fresca ou alecrim."}, {"id": "drink-13", "numero": 13, "categoria_id": "cat_02", "categoria_nome": "Drinks Refrescantes com Gin", "plano_start": true, "nome": "Gin Pepino & Limão Spa", "subtitulo": "Ultra seco, crocante e refrescante — perfeito para churrasco sob o sol", "ocasioes": ["Churrasco", "Encontro a dois"], "copo": "Taça ou Copo Alto (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (350 ml)", "custo_bar": 40.0, "custo_casa": 7.4, "tags_geladeira": ["gin", "pepino", "limão taiti", "água tônica", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "pepino", "nome": "Fitas finas de pepino japonês", "medida_caseira": "3 fatias finas", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Hortifruti"}, {"chave": "limão taiti", "nome": "Suco de limão Taiti (ou siciliano)", "medida_caseira": "1 colher de sopa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Hortifruti"}, {"chave": "água tônica", "nome": "Água tônica gelada", "medida_caseira": "3/4 de copo americano", "ml_g": "150 ml", "qtd": 150, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encoste as fitas de pepino na parte interna do copo e preencha com cubos de gelo.", "Adicione o suco de limão e a dose de gin.", "Complete com água tônica gelada e gire a colher uma vez com leveza."], "dica_anfitriao": "Use um descascador de legumes comum para tirar fitas compridas de pepino com cara de bar.", "substituicao": "Uma pitada de pimenta-do-reino moída por cima eleva o aroma do pepino."}, {"id": "drink-14", "numero": 14, "categoria_id": "cat_02", "categoria_nome": "Drinks Refrescantes com Gin", "plano_start": true, "nome": "Gin Tônica Morango & Hortelã", "subtitulo": "Visual avermelhado naturalmente sem xarope artificial", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Taça ou Copo Alto (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (350 ml)", "custo_bar": 43.0, "custo_casa": 7.9, "tags_geladeira": ["gin", "morango", "hortelã", "água tônica", "açúcar", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "morango", "nome": "Morangos frescos fatiados", "medida_caseira": "3 unidades", "ml_g": "45 g", "qtd": 3, "un": "un", "corredor": "Hortifruti"}, {"chave": "hortelã", "nome": "Folhas de hortelã", "medida_caseira": "6 folhas", "ml_g": "6 folhas", "qtd": 6, "un": "folhas", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Açúcar ou mel (opcional)", "medida_caseira": "1 colher de chá", "ml_g": "5 g", "qtd": 5, "un": "g", "corredor": "Mercearia"}, {"chave": "água tônica", "nome": "Água tônica gelada", "medida_caseira": "3/4 de copo americano", "ml_g": "150 ml", "qtd": 150, "un": "ml", "corredor": "Destilados & Bebidas"}], "passos": ["Macere delicadamente 2 morangos com o açúcar no fundo do copo (deixe o 3º fatiado para decorar).", "Encha de gelo, intercale as fatias de morango e despeje o gin.", "Complete com água tônica gelada e finalize com um ramo de hortelã."], "dica_anfitriao": "Morangos congelados também funcionam e ainda ajudam a gelar o drink sem diluir.", "substituicao": "Sem tônica? Use água com gás + 1 colher de sopa de suco de limão."}, {"id": "drink-15", "numero": 15, "categoria_id": "cat_02", "categoria_nome": "Drinks Refrescantes com Gin", "plano_start": true, "nome": "Gin Laranja & Especiarias", "subtitulo": "Notas quentes de laranja e canela com frescor efervescente", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Taça ou Copo Alto (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (350 ml)", "custo_bar": 42.0, "custo_casa": 7.5, "tags_geladeira": ["gin", "laranja", "água tônica", "canela", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "laranja", "nome": "Laranja Bahia (suco + 1 rodela)", "medida_caseira": "2 colheres de sopa de suco + 1 rodela", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Hortifruti"}, {"chave": "canela", "nome": "Canela em pau (ou 1 cravo)", "medida_caseira": "1 pau de canela", "ml_g": "1 unid.", "qtd": 1, "un": "un", "corredor": "Mercearia"}, {"chave": "água tônica", "nome": "Água tônica gelada", "medida_caseira": "3/4 de copo americano", "ml_g": "150 ml", "qtd": 150, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encha o copo com gelo e coloque a rodela de laranja e o pau de canela.", "Despeje o gin e o suco fresco de laranja.", "Complete com água tônica gelada e mexa uma única vez."], "dica_anfitriao": "Se quiser aroma de bar sofisticado, esquente a ponta da canela em pau com um isqueiro por 3 segundos antes de colocar no copo.", "substituicao": "Use tangerina/mexerica no lugar da laranja quando estiver na safra."}, {"id": "drink-16", "numero": 16, "categoria_id": "cat_02", "categoria_nome": "Drinks Refrescantes com Gin", "plano_start": true, "nome": "Gin Fizz de Limão Siciliano", "subtitulo": "Leve, cremoso na espuma e efervescente — sem amargor da tônica", "ocasioes": ["Encontro a dois", "Churrasco"], "copo": "Copo Alto (350 ml)", "utensilio": "Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (300 ml)", "custo_bar": 41.0, "custo_casa": 6.9, "tags_geladeira": ["gin", "limão siciliano", "açúcar", "água com gás", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão siciliano", "nome": "Suco de limão siciliano (ou Taiti)", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Açúcar refinado", "medida_caseira": "1 colher de sopa cheia", "ml_g": "18 g", "qtd": 18, "un": "g", "corredor": "Mercearia"}, {"chave": "água com gás", "nome": "Água com gás gelada", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "6 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["No pote com tampa, agite o gin, suco de limão, açúcar e 3 cubos de gelo por 10 segundos.", "Transfira para um copo alto com mais 3 cubos de gelo.", "Complete com água com gás gelada e sirva imediatamente."], "dica_anfitriao": "Perfeito para quem não gosta do amargor da água tônica.", "substituicao": "Use água tônica no lugar da água com gás para um sabor mais seco."}, {"id": "drink-17", "numero": 17, "categoria_id": "cat_02", "categoria_nome": "Drinks Refrescantes com Gin", "plano_start": true, "nome": "Gin de Uva Verde & Alecrim", "subtitulo": "Doçura sutil da uva esmagada com frescor botânico de restaurante", "ocasioes": ["Encontro a dois", "Churrasco"], "copo": "Taça ou Copo Alto (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (350 ml)", "custo_bar": 44.0, "custo_casa": 7.8, "tags_geladeira": ["gin", "uva verde", "limão taiti", "água tônica", "alecrim", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "uva verde", "nome": "Uvas verdes sem semente", "medida_caseira": "6 unidades", "ml_g": "50 g", "qtd": 6, "un": "un", "corredor": "Hortifruti"}, {"chave": "limão taiti", "nome": "Suco de meio limão", "medida_caseira": "1 colher de sopa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Hortifruti"}, {"chave": "água tônica", "nome": "Água tônica gelada", "medida_caseira": "3/4 de copo americano", "ml_g": "140 ml", "qtd": 140, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "alecrim", "nome": "Ramo de alecrim", "medida_caseira": "1 ramo", "ml_g": "1 ramo", "qtd": 1, "un": "ramo", "corredor": "Hortifruti"}], "passos": ["Corte as uvas ao meio e amasse levemente 4 delas no fundo do copo com o suco de limão.", "Encha o copo com gelo, junte as 2 uvas restantes e despeje o gin.", "Complete com água tônica e finalize com o ramo de alecrim."], "dica_anfitriao": "Uvas congeladas funcionam como cubos de gelo comestíveis!", "substituicao": "Pode usar kiwi fatiado no lugar das uvas verdes para um perfil ainda mais ácido."}, {"id": "drink-18", "numero": 18, "categoria_id": "cat_02", "categoria_nome": "Drinks Refrescantes com Gin", "plano_start": true, "nome": "Gin Tônica de Frutas Vermelhas no Sachê", "subtitulo": "Truque de mercado: infusão direta com sachê de chá, sem gastar com licores", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Taça ou Copo Alto (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (350 ml)", "custo_bar": 42.0, "custo_casa": 6.8, "tags_geladeira": ["gin", "chá de frutas vermelhas", "água tônica", "limão taiti", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "chá de frutas vermelhas", "nome": "Sachê de chá de frutas vermelhas ou hibisco", "medida_caseira": "1 sachê", "ml_g": "1 unid.", "qtd": 1, "un": "un", "corredor": "Mercearia"}, {"chave": "água tônica", "nome": "Água tônica bem gelada", "medida_caseira": "3/4 de copo americano", "ml_g": "150 ml", "qtd": 150, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Rodela de limão", "medida_caseira": "1 rodela", "ml_g": "1 fatia", "qtd": 1, "un": "fatia", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Mergulhe o sachê de chá diretamente no gin dentro do copo por 90 segundos (o álcool extrai cor rubi e aroma na hora).", "Retire o sachê apertando suavemente contra a lateral e adicione a rodela de limão.", "Encha o copo de gelo, complete com água tônica gelada e mexa levemente."], "dica_anfitriao": "Funciona também com chá de maçã com canela ou camomila com maracujá!", "substituicao": "Se quiser mais doce, junte 1 colher de chá de mel antes do gelo."}, {"id": "drink-19", "numero": 19, "categoria_id": "cat_03", "categoria_nome": "Vodka, Rum e Tequila", "plano_start": false, "nome": "Cosmopolitan Prático de Mercado", "subtitulo": "Elegante, rosado e cítrico sem precisar de coqueteleira ou licor caro", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Taça ou Copo Baixo Gelado (220 ml)", "utensilio": "Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (180 ml)", "custo_bar": 44.0, "custo_casa": 7.9, "tags_geladeira": ["vodka", "suco de cranberry", "limão taiti", "laranja", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de cranberry", "nome": "Suco de cranberry ou frutas vermelhas de caixinha", "medida_caseira": "3 colheres de sopa", "ml_g": "45 ml", "qtd": 45, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "laranja", "nome": "Suco de laranja (ou licor de laranja)", "medida_caseira": "1,5 colher de sopa", "ml_g": "20 ml", "qtd": 20, "un": "ml", "corredor": "Hortifruti"}, {"chave": "limão taiti", "nome": "Suco de limão Taiti", "medida_caseira": "1 colher de sopa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "5 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Coloque todos os líquidos dentro de um pote com tampa e adicione 5 cubos de gelo.", "Agite com firmeza por 12 segundos até gelar muito bem.", "Despeje apenas o líquido em um copo ou taça previamente gelada e decore com casca de laranja."], "dica_anfitriao": "Suco de cranberry Juxx/Aurora de caixinha custa menos de R$ 10 no mercado e rende 20 drinks.", "substituicao": "Sem cranberry? Use 30 ml de suco de uva integral + 15 ml de água com 1 morango amassado."}, {"id": "drink-20", "numero": 20, "categoria_id": "cat_03", "categoria_nome": "Vodka, Rum e Tequila", "plano_start": false, "nome": "Piña Colada de Mercado", "subtitulo": "Cremosa e tropical feita no pote ou liquidificador com 4 itens simples", "ocasioes": ["Churrasco", "Esquenta com amigos", "Encontro a dois"], "copo": "Copo Alto (350 ml)", "utensilio": "Pote com tampa ou Liquidificador", "tempo_min": 3, "rendimento": "1 copo (300 ml)", "custo_bar": 42.0, "custo_casa": 7.4, "tags_geladeira": ["rum branco", "suco de abacaxi", "leite de coco", "leite condensado", "gelo"], "ingredientes": [{"chave": "rum branco", "nome": "Rum branco", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de abacaxi", "nome": "Suco de abacaxi (natural ou caixinha integral)", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "leite de coco", "nome": "Leite de coco tradicional", "medida_caseira": "3 colheres de sopa", "ml_g": "45 ml", "qtd": 45, "un": "ml", "corredor": "Mercearia"}, {"chave": "leite condensado", "nome": "Leite condensado", "medida_caseira": "1,5 colher de sopa", "ml_g": "25 g", "qtd": 25, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "6 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Misture o rum, o suco de abacaxi, o leite de coco e o leite condensado em um pote com tampa e 4 cubos de gelo.", "Agite vigorosamente por 15 segundos (ou pulse no liquidificador por 8 segundos para ficar frozen).", "Despeje no copo alto com mais 2 cubos de gelo e finalize com um triângulo de abacaxi ou coco ralado."], "dica_anfitriao": "A combinação de leite de coco + leite condensado substitui o creme de coco importado com sabor superior.", "substituicao": "Pode trocar o rum branco por vodka sem alterar a textura."}, {"id": "drink-21", "numero": 21, "categoria_id": "cat_03", "categoria_nome": "Vodka, Rum e Tequila", "plano_start": false, "nome": "Margarita Express com Borda de Sal", "subtitulo": "Clássico mexicano direto no copo com toque natural de laranja", "ocasioes": ["Esquenta com amigos", "Encontro a dois"], "copo": "Copo Baixo (250 ml)", "utensilio": "Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (200 ml)", "custo_bar": 45.0, "custo_casa": 8.6, "tags_geladeira": ["tequila", "limão taiti", "laranja", "mel", "açúcar", "sal", "gelo"], "ingredientes": [{"chave": "tequila", "nome": "Tequila prata", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Suco de limão Taiti fresco", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Hortifruti"}, {"chave": "laranja", "nome": "Suco de laranja (ou licor de laranja)", "medida_caseira": "1,5 colher de sopa", "ml_g": "20 ml", "qtd": 20, "un": "ml", "corredor": "Hortifruti"}, {"chave": "mel", "nome": "Mel ou açúcar", "medida_caseira": "1 colher de sopa rasa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Mercearia"}, {"chave": "sal", "nome": "Sal fino para a borda + gelo", "medida_caseira": "1 pitada na borda", "ml_g": "2 g", "qtd": 2, "un": "g", "corredor": "Mercearia"}], "passos": ["Passe meio limão na metade da borda do copo e encoste em um pires com sal fino; encha o copo com gelo.", "No pote com tampa, agite a tequila, suco de limão, suco de laranja, mel e 4 cubos de gelo por 12 segundos.", "Coe o líquido para o copo preparado e sirva na hora."], "dica_anfitriao": "Fazer a borda de sal apenas na metade do copo permite que o convidado escolha o gole com ou sem sal.", "substituicao": "Adicione 2 fatias de pimenta dedo-de-moça sem semente ao agitar para uma Spicy Margarita."}, {"id": "drink-22", "numero": 22, "categoria_id": "cat_03", "categoria_nome": "Vodka, Rum e Tequila", "plano_start": false, "nome": "Tequila Sunrise de Pôr do Sol", "subtitulo": "Degradê vermelho e dourado em 60 segundos direto no copo alto", "ocasioes": ["Churrasco", "Esquenta com amigos"], "copo": "Copo Alto (350 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (300 ml)", "custo_bar": 40.0, "custo_casa": 7.2, "tags_geladeira": ["tequila", "suco de laranja", "groselha", "laranja", "gelo"], "ingredientes": [{"chave": "tequila", "nome": "Tequila prata", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de laranja", "nome": "Suco de laranja integral gelado", "medida_caseira": "3/4 de copo americano", "ml_g": "150 ml", "qtd": 150, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "groselha", "nome": "Groselha ou calda de morango/grenadine", "medida_caseira": "1 colher de sopa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Mercearia"}, {"chave": "laranja", "nome": "Meia rodela de laranja", "medida_caseira": "1 fatia", "ml_g": "1 fatia", "qtd": 1, "un": "fatia", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encha o copo alto com gelo, despeje a tequila e complete com o suco de laranja; misture rápido.", "Despeje a groselha devagar pela borda interna do copo — ela vai afundar criando o degradê.", "Coloque a meia rodela de laranja submersa no gelo e sirva sem mexer."], "dica_anfitriao": "Não misture após colocar a groselha: o visual de pôr do sol é o charme ao entregar o copo.", "substituicao": "Troque a tequila por vodka para fazer o clássico Screwdriver Sunrise."}, {"id": "drink-23", "numero": 23, "categoria_id": "cat_03", "categoria_nome": "Vodka, Rum e Tequila", "plano_start": false, "nome": "Sex on the Beach Descomplicado", "subtitulo": "Frutado, colorido e campeão absoluto em festas com amigos", "ocasioes": ["Esquenta com amigos", "Churrasco"], "copo": "Copo Alto (350 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (320 ml)", "custo_bar": 38.0, "custo_casa": 6.4, "tags_geladeira": ["vodka", "suco de pêssego", "suco de laranja", "groselha", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de pêssego", "nome": "Suco ou néctar de pêssego gelado", "medida_caseira": "1/3 de copo americano", "ml_g": "60 ml", "qtd": 60, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de laranja", "nome": "Suco de laranja gelado", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "groselha", "nome": "Groselha ou suco de cranberry", "medida_caseira": "1 colher de sopa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encha o copo alto com cubos de gelo até o topo.", "Despeje a vodka, o suco de pêssego e o suco de laranja, mexendo por 5 segundos.", "Finalize despejando a groselha devagar por cima para criar duas camadas."], "dica_anfitriao": "Usar néctar de pêssego de caixinha dispensa o licor de pêssego e mantém o drink super econômico.", "substituicao": "Pode usar suco de manga no lugar do pêssego para uma variação tropical."}, {"id": "drink-24", "numero": 24, "categoria_id": "cat_03", "categoria_nome": "Vodka, Rum e Tequila", "plano_start": false, "nome": "Cuba Libre Ouro Especiada", "subtitulo": "Mais complexa que rum com cola comum graças ao toque ácido do limão", "ocasioes": ["Churrasco", "Esquenta com amigos"], "copo": "Copo Alto (350 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (320 ml)", "custo_bar": 34.0, "custo_casa": 5.1, "tags_geladeira": ["rum ouro", "refrigerante de cola", "limão taiti", "gelo"], "ingredientes": [{"chave": "rum ouro", "nome": "Rum ouro (ou carta branca)", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Meio limão Taiti espremido + 1 rodela", "medida_caseira": "1 colher de sopa de suco", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Hortifruti"}, {"chave": "refrigerante de cola", "nome": "Refrigerante de cola bem gelado", "medida_caseira": "3/4 de copo americano", "ml_g": "150 ml", "qtd": 150, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Esprema o meio limão no fundo do copo e deixe a casca espremida dentro (ou use uma rodela nova).", "Encha o copo com gelo até a borda e despeje o rum ouro.", "Complete com o refrigerante de cola gelado devagar e mexa apenas 1 vez."], "dica_anfitriao": "A acidez real do limão transforma o refrigerante doce em um coquetel equilibrado.", "substituicao": "Com Coca-Cola Zero fica ainda mais leve e seca."}, {"id": "drink-25", "numero": 25, "categoria_id": "cat_03", "categoria_nome": "Vodka, Rum e Tequila", "plano_start": false, "nome": "Paloma Mexicana Express", "subtitulo": "Cítrica, salgada na medida e com gás — o drink nº 1 do México com tequila", "ocasioes": ["Churrasco", "Esquenta com amigos"], "copo": "Copo Alto (350 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (320 ml)", "custo_bar": 42.0, "custo_casa": 7.8, "tags_geladeira": ["tequila", "limão taiti", "suco de laranja", "água com gás", "sal", "gelo"], "ingredientes": [{"chave": "tequila", "nome": "Tequila prata", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Suco de limão Taiti", "medida_caseira": "1,5 colher de sopa", "ml_g": "20 ml", "qtd": 20, "un": "ml", "corredor": "Hortifruti"}, {"chave": "suco de laranja", "nome": "Suco de laranja ou toranja", "medida_caseira": "3 colheres de sopa", "ml_g": "45 ml", "qtd": 45, "un": "ml", "corredor": "Hortifruti"}, {"chave": "água com gás", "nome": "Água com gás ou refrigerante cítrico", "medida_caseira": "1/2 copo americano", "ml_g": "110 ml", "qtd": 110, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "sal", "nome": "1 pitada de sal fino + gelo", "medida_caseira": "1 pitada", "ml_g": "1 g", "qtd": 1, "un": "g", "corredor": "Mercearia"}], "passos": ["Encha o copo alto com gelo e coloque uma pitada mínima de sal dentro do copo (realça o cítrico!).", "Adicione a tequila, o suco de limão e o suco de laranja.", "Complete com água com gás bem gelada e mexa suavemente."], "dica_anfitriao": "Se encontrar refrigerante de toranja (grapefruit) ou Schweppes Citrus, substitua o suco de laranja + água com gás por ele.", "substituicao": "Funciona perfeitamente com gin ou vodka se não tiver tequila."}, {"id": "drink-26", "numero": 26, "categoria_id": "cat_03", "categoria_nome": "Vodka, Rum e Tequila", "plano_start": false, "nome": "Caipiroska de Morango & Limão", "subtitulo": "Equilíbrio doce-ácido que agrada quem não gosta de bebida forte", "ocasioes": ["Churrasco", "Esquenta com amigos", "Encontro a dois"], "copo": "Copo Baixo (300 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (300 ml)", "custo_bar": 36.0, "custo_casa": 5.9, "tags_geladeira": ["vodka", "morango", "limão taiti", "açúcar", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka", "medida_caseira": "1/3 de copo americano", "ml_g": "60 ml", "qtd": 60, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "morango", "nome": "Morangos maduros limpos", "medida_caseira": "4 unidades", "ml_g": "60 g", "qtd": 4, "un": "un", "corredor": "Hortifruti"}, {"chave": "limão taiti", "nome": "Suco de meio limão Taiti", "medida_caseira": "1 colher de sopa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Açúcar refinado", "medida_caseira": "1,5 colher de sopa", "ml_g": "20 g", "qtd": 20, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "6 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Amasse os morangos com o açúcar e o suco de limão no fundo do copo usando uma colher.", "Encha o copo de gelo até a boca.", "Despeje a vodka e misture bem de baixo para cima por 12 segundos."], "dica_anfitriao": "O meio limão faz toda a diferença para o morango não ficar enjoativo.", "substituicao": "Troque a vodka por saquê (Sakerinha) ou cachaça."}, {"id": "drink-27", "numero": 27, "categoria_id": "cat_03", "categoria_nome": "Vodka, Rum e Tequila", "plano_start": false, "nome": "Sea Breeze de Verão", "subtitulo": "Refrescante, rubi brilhante e super leve para tardes quentes", "ocasioes": ["Churrasco", "Esquenta com amigos"], "copo": "Copo Alto (350 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (320 ml)", "custo_bar": 39.0, "custo_casa": 6.5, "tags_geladeira": ["vodka", "suco de cranberry", "suco de abacaxi", "limão taiti", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de cranberry", "nome": "Suco de cranberry (ou frutas vermelhas)", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de abacaxi", "nome": "Suco de abacaxi ou laranja", "medida_caseira": "3 colheres de sopa", "ml_g": "45 ml", "qtd": 45, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Rodela de limão", "medida_caseira": "1 fatia", "ml_g": "1 fatia", "qtd": 1, "un": "fatia", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encha o copo alto com gelo até o topo.", "Despeje a vodka, o suco de cranberry e complete com o suco de abacaxi.", "Mexa por 8 segundos e decore com a rodela de limão."], "dica_anfitriao": "Drink de baixíssimo esforço para fazer vários copos seguidos para os amigos.", "substituicao": "Use suco de laranja no lugar do suco de abacaxi para o clássico Madras."}, {"id": "drink-28", "numero": 28, "categoria_id": "cat_04", "categoria_nome": "Drinks Cremosos e Sobremesa", "plano_start": false, "nome": "Espresso Martini no Pote", "subtitulo": "Espuma cremosa de cafeteria e toque energético em 2 minutos sem coqueteleira", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Taça ou Copo Baixo Gelado (220 ml)", "utensilio": "Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (180 ml)", "custo_bar": 46.0, "custo_casa": 6.8, "tags_geladeira": ["vodka", "café", "leite condensado", "açúcar", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "café", "nome": "Café expresso frio (ou 1 col. chá café solúvel em 40 ml água)", "medida_caseira": "3 colheres de sopa", "ml_g": "45 ml", "qtd": 45, "un": "ml", "corredor": "Mercearia"}, {"chave": "leite condensado", "nome": "Leite condensado (ou xarope simples)", "medida_caseira": "1 colher de sopa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "5 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Coloque o café frio, a vodka, o leite condensado (ou xarope) e 5 cubos de gelo dentro de um pote de vidro com tampa.", "Feche bem e agite com força por 15 segundos — o pote cria uma crema espessa idêntica à do bar.", "Despeje sem o gelo em um copo ou taça gelada e finalize com 3 grãos de café ou uma pitada de cacau."], "dica_anfitriao": "O café solúvel (Nescafé/Iguaçu) faz ainda MAIS espuma que o café coado comum.", "substituicao": "Use açúcar refinado no lugar do leite condensado se preferir versão escura tradicional."}, {"id": "drink-29", "numero": 29, "categoria_id": "cat_04", "categoria_nome": "Drinks Cremosos e Sobremesa", "plano_start": false, "nome": "Chocolate & Amarula Caseiro", "subtitulo": "Sobremesa alcoólica cremosa estilo licor sul-africano por uma fração do preço", "ocasioes": ["Encontro a dois"], "copo": "Copo Baixo (200 ml)", "utensilio": "Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (160 ml)", "custo_bar": 44.0, "custo_casa": 7.1, "tags_geladeira": ["whisky", "leite condensado", "creme de leite", "chocolate em pó", "gelo"], "ingredientes": [{"chave": "whisky", "nome": "Whisky ou Conhaque (ou Amarula)", "medida_caseira": "1/4 de copo americano", "ml_g": "45 ml", "qtd": 45, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "leite condensado", "nome": "Leite condensado gelado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "creme de leite", "nome": "Creme de leite de caixinha gelado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "chocolate em pó", "nome": "Chocolate em pó ou cacau", "medida_caseira": "1 colher de chá cheia", "ml_g": "5 g", "qtd": 5, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "4 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Junte o whisky (ou conhaque), leite condensado, creme de leite e chocolate em pó dentro do pote com tampa.", "Adicione 4 cubos de gelo e agite vigorosamente por 15 segundos até ficar homogêneo e aveludado.", "Sirva com 2 cubos de gelo novos e polvilhe chocolate ou canela por cima."], "dica_anfitriao": "Se já tiver Amarula em casa, use 50 ml dela e reduza o leite condensado para 1 colher de chá.", "substituicao": "Rum ouro também cria um sabor caramelizado incrível com o chocolate."}, {"id": "drink-30", "numero": 30, "categoria_id": "cat_04", "categoria_nome": "Drinks Cremosos e Sobremesa", "plano_start": false, "nome": "Morango Cremoso Aveludado", "subtitulo": "Clássico doce de sucesso imediato, suave e perfeito para sobremesa", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Copo Baixo ou Taça (250 ml)", "utensilio": "Liquidificador ou Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (220 ml)", "custo_bar": 38.0, "custo_casa": 5.8, "tags_geladeira": ["vodka", "morango", "leite condensado", "creme de leite", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka (ou Rum branco)", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "morango", "nome": "Morangos maduros", "medida_caseira": "5 unidades", "ml_g": "75 g", "qtd": 5, "un": "un", "corredor": "Hortifruti"}, {"chave": "leite condensado", "nome": "Leite condensado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "creme de leite", "nome": "Creme de leite gelado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "5 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["No liquidificador (ou amassando bem o morango antes de agitar no pote), junte todos os ingredientes com 5 cubos de gelo.", "Bata ou agite por 15 segundos até virar um creme rosa uniforme.", "Sirva imediatamente decorado com meio morango na borda."], "dica_anfitriao": "O creme de leite evita que o drink fique doce demais e dá textura de milkshake de bar.", "substituicao": "Use cachaça prata se quiser o sabor clássico brasileiro de batida."}, {"id": "drink-31", "numero": 31, "categoria_id": "cat_04", "categoria_nome": "Drinks Cremosos e Sobremesa", "plano_start": false, "nome": "Paçoca Cremosa Speakeasy", "subtitulo": "Sucesso absoluto no Brasil: gosto de paçoca tostada sem álcool aparente", "ocasioes": ["Esquenta com amigos", "Churrasco", "Encontro a dois"], "copo": "Copo Baixo (220 ml)", "utensilio": "Liquidificador ou Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (200 ml)", "custo_bar": 36.0, "custo_casa": 5.4, "tags_geladeira": ["cachaça", "vodka", "paçoca", "leite condensado", "creme de leite", "gelo"], "ingredientes": [{"chave": "cachaça", "nome": "Cachaça ouro ou Vodka", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "paçoca", "nome": "Paçocas tipo rolha esfareladas", "medida_caseira": "2 unidades", "ml_g": "30 g", "qtd": 2, "un": "un", "corredor": "Mercearia"}, {"chave": "leite condensado", "nome": "Leite condensado", "medida_caseira": "1,5 colher de sopa", "ml_g": "25 g", "qtd": 25, "un": "g", "corredor": "Mercearia"}, {"chave": "creme de leite", "nome": "Creme de leite gelado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "5 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Esfarele as 2 paçocas dentro do copo do liquidificador ou pote com tampa.", "Adicione o destilado, leite condensado, creme de leite e gelo; bata por 15 segundos.", "Despeje no copo baixo e finalize polvilhando uma pitada de paçoca por cima."], "dica_anfitriao": "Passe leite condensado na borda do copo e encoste em paçoca esfarelada para visual de bar!", "substituicao": "Use rum ouro ou whisky para notas ainda mais tostadas."}, {"id": "drink-32", "numero": 32, "categoria_id": "cat_04", "categoria_nome": "Drinks Cremosos e Sobremesa", "plano_start": false, "nome": "Batida de Maracujá Cremosa", "subtitulo": "O contraste perfeito entre azedinho da fruta e cremosidade doce", "ocasioes": ["Churrasco", "Esquenta com amigos"], "copo": "Copo Baixo ou Alto (250 ml)", "utensilio": "Pote com tampa ou Liquidificador", "tempo_min": 3, "rendimento": "1 copo (220 ml)", "custo_bar": 35.0, "custo_casa": 5.3, "tags_geladeira": ["vodka", "maracujá", "leite condensado", "creme de leite", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka (ou Cachaça)", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "maracujá", "nome": "Polpa de maracujá (ou suco concentrado)", "medida_caseira": "3 colheres de sopa", "ml_g": "45 ml", "qtd": 45, "un": "ml", "corredor": "Hortifruti"}, {"chave": "leite condensado", "nome": "Leite condensado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "creme de leite", "nome": "Creme de leite gelado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "5 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Coloque a polpa de maracujá, vodka, leite condensado, creme de leite e gelo no pote com tampa.", "Agite com firmeza por 15 segundos (se quiser sem sementes, passe por uma peneira comum ao servir).", "Despeje no copo com 2 cubos de gelo e finalize com 1/2 colher de polpa fresca por cima."], "dica_anfitriao": "A acidez do maracujá engrossa naturalmente o creme de leite formando textura de mousse.", "substituicao": "Suco concentrado de garrafa (Maguary/Dafruta) funciona perfeitamente."}, {"id": "drink-33", "numero": 33, "categoria_id": "cat_04", "categoria_nome": "Drinks Cremosos e Sobremesa", "plano_start": false, "nome": "Espanhola Cremosa de Vinho", "subtitulo": "Clássico brasileiro de vinho suave e abacaxi com acabamento aveludado", "ocasioes": ["Esquenta com amigos", "Churrasco"], "copo": "Copo Alto ou Taça (300 ml)", "utensilio": "Liquidificador ou Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (260 ml)", "custo_bar": 35.0, "custo_casa": 5.1, "tags_geladeira": ["vinho tinto", "abacaxi", "leite condensado", "gelo"], "ingredientes": [{"chave": "vinho tinto", "nome": "Vinho tinto suave ou seco", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "abacaxi", "nome": "Abacaxi em cubos (ou 50 ml de suco)", "medida_caseira": "2 rodelas picadas", "ml_g": "70 g", "qtd": 70, "un": "g", "corredor": "Hortifruti"}, {"chave": "leite condensado", "nome": "Leite condensado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "6 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Bata no liquidificador o abacaxi, o vinho tinto, o leite condensado e 5 cubos de gelo por 15 segundos.", "Se preferir sem fibra do abacaxi, passe pela peneira ao despejar no copo.", "Sirva com um pedacinho de abacaxi ou canela em pó por cima."], "dica_anfitriao": "Se usar vinho tinto seco, aumente o leite condensado para 2,5 colheres de sopa.", "substituicao": "Use suco de abacaxi de caixinha se quiser fazer direto no pote sem liquidificador."}, {"id": "drink-34", "numero": 34, "categoria_id": "cat_04", "categoria_nome": "Drinks Cremosos e Sobremesa", "plano_start": false, "nome": "Capuccino Gelado Alcoólico", "subtitulo": "Drink de sobremesa com espuma de canela pronto em 2 minutos", "ocasioes": ["Encontro a dois"], "copo": "Copo Baixo ou Caneca de Vidro (250 ml)", "utensilio": "Pote com tampa", "tempo_min": 2, "rendimento": "1 copo (200 ml)", "custo_bar": 42.0, "custo_casa": 5.9, "tags_geladeira": ["rum ouro", "café", "leite condensado", "creme de leite", "canela", "gelo"], "ingredientes": [{"chave": "rum ouro", "nome": "Rum ouro ou Whisky", "medida_caseira": "1/4 de copo americano", "ml_g": "45 ml", "qtd": 45, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "café", "nome": "Café forte frio", "medida_caseira": "3 colheres de sopa", "ml_g": "45 ml", "qtd": 45, "un": "ml", "corredor": "Mercearia"}, {"chave": "leite condensado", "nome": "Leite condensado", "medida_caseira": "1,5 colher de sopa", "ml_g": "25 g", "qtd": 25, "un": "g", "corredor": "Mercearia"}, {"chave": "creme de leite", "nome": "Creme de leite gelado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "canela", "nome": "Canela em pó", "medida_caseira": "1 pitada", "ml_g": "1 g", "qtd": 1, "un": "g", "corredor": "Mercearia"}], "passos": ["Misture tudo no pote com tampa e 4 cubos de gelo.", "Agite bem por 12 segundos até espumar.", "Sirva sobre 2 cubos de gelo novos e polvilhe canela em pó por cima."], "dica_anfitriao": "Ótimo substituto de sobremesa após o jantar.", "substituicao": "Pode usar pó pronto para capuccino (2 colheres de sopa em 50 ml de água/leite) + rum."}, {"id": "drink-35", "numero": 35, "categoria_id": "cat_04", "categoria_nome": "Drinks Cremosos e Sobremesa", "plano_start": false, "nome": "Coco & Doce de Leite Cremoso", "subtitulo": "Sabor intenso de cocada cremosa com final suave de rum ou cachaça", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Copo Baixo (220 ml)", "utensilio": "Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (190 ml)", "custo_bar": 43.0, "custo_casa": 6.4, "tags_geladeira": ["rum ouro", "doce de leite", "leite de coco", "gelo"], "ingredientes": [{"chave": "rum ouro", "nome": "Rum ouro ou Cachaça envelhecida", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "doce de leite", "nome": "Doce de leite pastoso", "medida_caseira": "1,5 colher de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "leite de coco", "nome": "Leite de coco gelado", "medida_caseira": "4 colheres de sopa", "ml_g": "60 ml", "qtd": 60, "un": "ml", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "5 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Dissolva o doce de leite no rum mexendo rápido dentro do pote.", "Adicione o leite de coco e 5 cubos de gelo, tampe e agite forte por 15 segundos.", "Despeje no copo baixo com 2 cubos de gelo."], "dica_anfitriao": "Uma pitada mínima de flor de sal ou sal fino por cima lembra caramelo salgado.", "substituicao": "Use leite integral ou creme de leite se não tiver leite de coco."}, {"id": "drink-36", "numero": 36, "categoria_id": "cat_04", "categoria_nome": "Drinks Cremosos e Sobremesa", "plano_start": false, "nome": "Torta de Limão no Copo", "subtitulo": "O sabor exato da sobremesa clássica em forma de coquetel gelado", "ocasioes": ["Encontro a dois", "Esquenta com amigos"], "copo": "Copo Baixo (220 ml)", "utensilio": "Pote com tampa", "tempo_min": 3, "rendimento": "1 copo (180 ml)", "custo_bar": 39.0, "custo_casa": 5.7, "tags_geladeira": ["vodka", "limão taiti", "leite condensado", "creme de leite", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka", "medida_caseira": "1/4 de copo americano", "ml_g": "50 ml", "qtd": 50, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Suco de limão Taiti + raspas", "medida_caseira": "1,5 colher de sopa", "ml_g": "22 ml", "qtd": 22, "un": "ml", "corredor": "Hortifruti"}, {"chave": "leite condensado", "nome": "Leite condensado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "creme de leite", "nome": "Creme de leite gelado", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "5 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Agite vodka, suco de limão, leite condensado, creme de leite e gelo no pote com tampa por 15 segundos.", "Coe para um copo baixo com 2 cubos de gelo novos.", "Finalize com raspas frescas da casca verde do limão por cima."], "dica_anfitriao": "Se quiser impressionar ainda mais, esfarele 1/2 biscoito maisena por cima imitando massa de torta.", "substituicao": "Use gin para uma versão com notas herbais."}, {"id": "drink-37", "numero": 37, "categoria_id": "cat_05", "categoria_nome": "Sem Álcool / Mocktails Sofisticados", "plano_start": false, "nome": "Mojito Zero Refrescante", "subtitulo": "Toda a experiência do mojito clássico para quem não bebe ou dirige", "ocasioes": ["Sem álcool", "Churrasco", "Esquenta com amigos"], "copo": "Copo Alto (350 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (320 ml)", "custo_bar": 28.0, "custo_casa": 3.4, "tags_geladeira": ["limão taiti", "hortelã", "açúcar", "água com gás", "gelo"], "ingredientes": [{"chave": "limão taiti", "nome": "Suco de limão Taiti + 2 rodelas", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Hortifruti"}, {"chave": "hortelã", "nome": "Folhas de hortelã fresca", "medida_caseira": "10 folhas", "ml_g": "10 folhas", "qtd": 10, "un": "folhas", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Açúcar ou mel", "medida_caseira": "1 colher de sopa", "ml_g": "15 g", "qtd": 15, "un": "g", "corredor": "Mercearia"}, {"chave": "água com gás", "nome": "Água com gás bem gelada", "medida_caseira": "1 copo americano cheio", "ml_g": "200 ml", "qtd": 200, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Bata as folhas de hortelã na mão e coloque no copo com o suco de limão e o açúcar.", "Mexa por 10 segundos até dissolver o açúcar.", "Encha de gelo, intercale rodelas de limão e complete com água com gás gelada."], "dica_anfitriao": "Um ramo bonito de hortelã no topo faz quem não bebe se sentir incluído na festa.", "substituicao": "Use água tônica para um sabor adulto levemente amargo."}, {"id": "drink-38", "numero": 38, "categoria_id": "cat_05", "categoria_nome": "Sem Álcool / Mocktails Sofisticados", "plano_start": false, "nome": "Piña Colada Virgem", "subtitulo": "Sobremesa tropical cremosa que agrada adultos e crianças", "ocasioes": ["Sem álcool", "Churrasco"], "copo": "Copo Alto (350 ml)", "utensilio": "Pote com tampa ou Liquidificador", "tempo_min": 3, "rendimento": "1 copo (300 ml)", "custo_bar": 30.0, "custo_casa": 4.2, "tags_geladeira": ["suco de abacaxi", "leite de coco", "leite condensado", "gelo"], "ingredientes": [{"chave": "suco de abacaxi", "nome": "Suco de abacaxi gelado", "medida_caseira": "3/4 de copo americano", "ml_g": "150 ml", "qtd": 150, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "leite de coco", "nome": "Leite de coco tradicional", "medida_caseira": "3 colheres de sopa", "ml_g": "45 ml", "qtd": 45, "un": "ml", "corredor": "Mercearia"}, {"chave": "leite condensado", "nome": "Leite condensado", "medida_caseira": "1,5 colher de sopa", "ml_g": "25 g", "qtd": 25, "un": "g", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "6 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Junte o suco de abacaxi, o leite de coco, o leite condensado e 4 cubos de gelo no pote com tampa.", "Agite com firmeza por 15 segundos (ou bata no liquidificador para versão frozen).", "Despeje no copo com gelo e decore com uma lasca de abacaxi."], "dica_anfitriao": "Sirva com canudo reutilizável para valorizar a textura cremosa.", "substituicao": "Use suco de manga no lugar do abacaxi para uma Mango Colada Virgem."}, {"id": "drink-39", "numero": 39, "categoria_id": "cat_05", "categoria_nome": "Sem Álcool / Mocktails Sofisticados", "plano_start": false, "nome": "Spritz Cítrico Sem Álcool", "subtitulo": "Visual vibrante de Aperol Spritz usando chá de hibisco e tônica", "ocasioes": ["Sem álcool", "Encontro a dois", "Churrasco"], "copo": "Taça de Vinho (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 taça (320 ml)", "custo_bar": 32.0, "custo_casa": 3.9, "tags_geladeira": ["laranja", "suco de laranja", "água tônica", "chá de hibisco", "gelo"], "ingredientes": [{"chave": "suco de laranja", "nome": "Suco de laranja integral", "medida_caseira": "1/3 de copo americano", "ml_g": "70 ml", "qtd": 70, "un": "ml", "corredor": "Hortifruti"}, {"chave": "água tônica", "nome": "Água tônica gelada", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "chá de hibisco", "nome": "Chá concentrado de hibisco frio (1 sachê em 40 ml água)", "medida_caseira": "2,5 colheres de sopa", "ml_g": "40 ml", "qtd": 40, "un": "ml", "corredor": "Mercearia"}, {"chave": "laranja", "nome": "Meia rodela de laranja", "medida_caseira": "1 fatia", "ml_g": "1 fatia", "qtd": 1, "un": "fatia", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encha a taça com gelo e despeje o suco de laranja seguido pelo chá de hibisco frio.", "Complete suavemente com água tônica bem gelada.", "Encaixe a meia rodela de laranja e dê 1 giro delicado com a colher."], "dica_anfitriao": "A combinação de tônica + hibisco cria o amargor adulto idêntico ao de um aperitivo italiano.", "substituicao": "Sem hibisco? Use 1 colher de sopa de suco de cranberry ou groselha."}, {"id": "drink-40", "numero": 40, "categoria_id": "cat_05", "categoria_nome": "Sem Álcool / Mocktails Sofisticados", "plano_start": false, "nome": "Pink Lemonade Sofisticada", "subtitulo": "Clássico cor-de-rosa equilibrado entre azedo cítrico e frutas vermelhas", "ocasioes": ["Sem álcool", "Churrasco", "Encontro a dois"], "copo": "Copo Alto (350 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (320 ml)", "custo_bar": 28.0, "custo_casa": 3.5, "tags_geladeira": ["limão siciliano", "limão taiti", "morango", "groselha", "água com gás", "açúcar", "gelo"], "ingredientes": [{"chave": "limão siciliano", "nome": "Suco de limão siciliano (ou Taiti)", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Hortifruti"}, {"chave": "morango", "nome": "Morangos amassados (ou 30 ml suco cranberry)", "medida_caseira": "2 unidades", "ml_g": "30 g", "qtd": 2, "un": "un", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Açúcar ou mel", "medida_caseira": "1 colher de sopa", "ml_g": "15 g", "qtd": 15, "un": "g", "corredor": "Mercearia"}, {"chave": "água com gás", "nome": "Água com gás gelada", "medida_caseira": "3/4 de copo americano", "ml_g": "160 ml", "qtd": 160, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Macere os morangos com o açúcar e o suco de limão no fundo do copo.", "Encha o copo de gelo até a borda.", "Complete com água com gás gelada, mexa suave e decore com 1 rodela de limão."], "dica_anfitriao": "Se usar 1 colher de chá de groselha no lugar de parte do açúcar, o rosa fica ainda mais vibrante.", "substituicao": "Framboesa ou amora congelada substituem o morango perfeitamente."}, {"id": "drink-41", "numero": 41, "categoria_id": "cat_05", "categoria_nome": "Sem Álcool / Mocktails Sofisticados", "plano_start": false, "nome": "Tônica Zero de Maracujá & Alecrim", "subtitulo": "Parece Gin Tônica de bar, com zero teor alcoólico e aroma marcante", "ocasioes": ["Sem álcool", "Churrasco", "Encontro a dois"], "copo": "Taça ou Copo Alto (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 2, "rendimento": "1 copo (340 ml)", "custo_bar": 29.0, "custo_casa": 4.1, "tags_geladeira": ["maracujá", "água tônica", "limão taiti", "alecrim", "gelo"], "ingredientes": [{"chave": "maracujá", "nome": "Polpa de maracujá fresca", "medida_caseira": "2 colheres de sopa", "ml_g": "40 g", "qtd": 40, "un": "g", "corredor": "Hortifruti"}, {"chave": "limão taiti", "nome": "Suco de meio limão", "medida_caseira": "1 colher de sopa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Hortifruti"}, {"chave": "água tônica", "nome": "Água tônica gelada", "medida_caseira": "1 copo americano", "ml_g": "190 ml", "qtd": 190, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "alecrim", "nome": "Ramo de alecrim", "medida_caseira": "1 ramo", "ml_g": "1 ramo", "qtd": 1, "un": "ramo", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Coloque a polpa de maracujá e o suco de limão no fundo da taça.", "Encha com gelo até o topo e complete devagar com a água tônica.", "Bata o alecrim na palma da mão e coloque por cima."], "dica_anfitriao": "A combinação tônica + alecrim engana o paladar dando a sensação botânica do gin.", "substituicao": "Adicione 1 colher de chá de mel se preferir mais doce."}, {"id": "drink-42", "numero": 42, "categoria_id": "cat_05", "categoria_nome": "Sem Álcool / Mocktails Sofisticados", "plano_start": false, "nome": "Soda Italiana Caseira de Morango", "subtitulo": "Sem xarope comprado: calda rápida de morango direto no copo com água com gás", "ocasioes": ["Sem álcool", "Esquenta com amigos"], "copo": "Copo Alto (350 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (320 ml)", "custo_bar": 26.0, "custo_casa": 3.8, "tags_geladeira": ["morango", "açúcar", "limão taiti", "água com gás", "gelo"], "ingredientes": [{"chave": "morango", "nome": "Morangos maduros bem picados", "medida_caseira": "4 unidades", "ml_g": "60 g", "qtd": 4, "un": "un", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Açúcar ou mel", "medida_caseira": "1 colher de sopa cheia", "ml_g": "18 g", "qtd": 18, "un": "g", "corredor": "Mercearia"}, {"chave": "limão taiti", "nome": "Gotas de limão", "medida_caseira": "1 colher de chá", "ml_g": "5 ml", "qtd": 5, "un": "ml", "corredor": "Hortifruti"}, {"chave": "água com gás", "nome": "Água com gás bem gelada", "medida_caseira": "1 copo americano", "ml_g": "190 ml", "qtd": 190, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Amasse os morangos com o açúcar e as gotas de limão no fundo do copo até virar um purê brilhante.", "Encha o copo com gelo em cubos.", "Complete com água com gás devagar e misture na hora de tomar."], "dica_anfitriao": "Geleia boa de morango (1,5 colher de sopa) também funciona como base instantânea!", "substituicao": "Use maçã verde ralada + limão para versão Soda de Maçã Verde."}, {"id": "drink-43", "numero": 43, "categoria_id": "cat_05", "categoria_nome": "Sem Álcool / Mocktails Sofisticados", "plano_start": false, "nome": "Ice Tea Cítrico de Pêssego & Gengibre", "subtitulo": "Refrescante, levemente picante e com cara de drink de brunch", "ocasioes": ["Sem álcool", "Churrasco"], "copo": "Copo Alto (350 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (320 ml)", "custo_bar": 27.0, "custo_casa": 3.5, "tags_geladeira": ["suco de pêssego", "chá preto", "limão taiti", "gengibre", "gelo"], "ingredientes": [{"chave": "chá preto", "nome": "Chá preto ou mate frio (1 sachê em 100 ml)", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Mercearia"}, {"chave": "suco de pêssego", "nome": "Néctar de pêssego gelado", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Suco de meio limão", "medida_caseira": "1 colher de sopa", "ml_g": "15 ml", "qtd": 15, "un": "ml", "corredor": "Hortifruti"}, {"chave": "gengibre", "nome": "2 rodelas finas de gengibre", "medida_caseira": "2 rodelas", "ml_g": "5 g", "qtd": 5, "un": "g", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "7 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Encha o copo com gelo e coloque as rodelas de gengibre.", "Despeje o chá gelado, o suco de pêssego e o limão.", "Mexa bem por 10 segundos e finalize com uma folha de hortelã."], "dica_anfitriao": "Chá Matte Leão pronto de garrafa substitui o chá de sachê em segundos.", "substituicao": "Troque o pêssego por suco de maracujá adoçado."}, {"id": "drink-44", "numero": 44, "categoria_id": "cat_05", "categoria_nome": "Sem Álcool / Mocktails Sofisticados", "plano_start": false, "nome": "Moscow Mule Virgem", "subtitulo": "Picância do gengibre com acidez de limão e gás — zero álcool", "ocasioes": ["Sem álcool", "Encontro a dois", "Esquenta com amigos"], "copo": "Copo Baixo (300 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 copo (280 ml)", "custo_bar": 30.0, "custo_casa": 3.7, "tags_geladeira": ["gengibre", "limão taiti", "açúcar", "água com gás", "gelo"], "ingredientes": [{"chave": "gengibre", "nome": "Gengibre fresco ralado", "medida_caseira": "1 colher de chá cheia", "ml_g": "6 g", "qtd": 6, "un": "g", "corredor": "Hortifruti"}, {"chave": "limão taiti", "nome": "Suco de limão Taiti", "medida_caseira": "2 colheres de sopa", "ml_g": "30 ml", "qtd": 30, "un": "ml", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Mel ou açúcar demerara", "medida_caseira": "1 colher de sopa cheia", "ml_g": "18 ml", "qtd": 18, "un": "ml", "corredor": "Mercearia"}, {"chave": "água com gás", "nome": "Água com gás bem gelada", "medida_caseira": "3/4 de copo americano", "ml_g": "150 ml", "qtd": 150, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "6 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Misture o gengibre ralado, o mel/açúcar e o suco de limão no fundo do copo por 15 segundos.", "Encha o copo de gelo até a borda.", "Complete com água com gás gelada e mexa suavemente."], "dica_anfitriao": "A picância natural do gengibre dá o mesmo 'calor' sensorial na garganta que um destilado.", "substituicao": "Use água tônica se quiser final mais seco."}, {"id": "drink-45", "numero": 45, "categoria_id": "cat_05", "categoria_nome": "Sem Álcool / Mocktails Sofisticados", "plano_start": false, "nome": "Clericot Zero de Frutas Frescas", "subtitulo": "Taça festiva sem álcool com uvas brancas, morango e toque efervescente", "ocasioes": ["Sem álcool", "Encontro a dois", "Churrasco"], "copo": "Taça de Vinho (400 ml)", "utensilio": "Copo e Colher", "tempo_min": 3, "rendimento": "1 taça (340 ml)", "custo_bar": 34.0, "custo_casa": 4.9, "tags_geladeira": ["suco de uva branca", "morango", "maçã", "água com gás", "gelo"], "ingredientes": [{"chave": "suco de uva branca", "nome": "Suco de uva branca integral (ou espumante sem álcool)", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "água com gás", "nome": "Água com gás ou tônica gelada", "medida_caseira": "1/2 copo americano", "ml_g": "100 ml", "qtd": 100, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "morango", "nome": "Morangos picados", "medida_caseira": "2 unidades", "ml_g": "30 g", "qtd": 2, "un": "un", "corredor": "Hortifruti"}, {"chave": "maçã", "nome": "Cubinhos de maçã verde ou laranja", "medida_caseira": "2 colheres de sopa", "ml_g": "30 g", "qtd": 30, "un": "g", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "6 cubos", "ml_g": "1 porção", "qtd": 1, "un": "porção", "corredor": "Gelo & Congelados"}], "passos": ["Coloque os morangos e os cubinhos de maçã no fundo da taça com 6 cubos de gelo.", "Despeje o suco de uva branca bem gelado.", "Complete com água com gás e dê uma mexida leve para distribuir as frutas."], "dica_anfitriao": "Perfeito para brindar em jantares sem álcool com visual idêntico ao Clericot original.", "substituicao": "Use suco de maçã integral + água tônica caso não ache suco de uva branca."}, {"id": "drink-46", "numero": 46, "categoria_id": "cat_06", "categoria_nome": "Drinks de Jarrão (6 a 10 Amigos)", "plano_start": false, "nome": "Clericot Clássico de Jarra (8 Copos)", "subtitulo": "O rei das reuniões de varanda e jantares — prepara 1 vez e serve todo mundo", "ocasioes": ["Churrasco", "Esquenta com amigos", "Para Galera / Jarrão"], "copo": "Jarra de 1,5 L (serve 6 a 8 taças)", "utensilio": "Jarra e Colher de Sopa", "tempo_min": 3, "rendimento": "1 jarra (1,5 L • 8 taças)", "custo_bar": 180.0, "custo_casa": 42.0, "tags_geladeira": ["vinho branco", "água com gás", "morango", "maçã", "laranja", "gelo"], "ingredientes": [{"chave": "vinho branco", "nome": "Vinho branco seco gelado (1 garrafa)", "medida_caseira": "1 garrafa (750 ml)", "ml_g": "750 ml", "qtd": 750, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "água com gás", "nome": "Água com gás ou refrigerante de limão", "medida_caseira": "1,5 copo americano", "ml_g": "300 ml", "qtd": 300, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "morango", "nome": "Morangos fatiados", "medida_caseira": "1/2 caixinha", "ml_g": "120 g", "qtd": 120, "un": "g", "corredor": "Hortifruti"}, {"chave": "maçã", "nome": "Maçã verde em cubos + 1 laranja em meias rodelas", "medida_caseira": "1 maçã + 1 laranja", "ml_g": "250 g", "qtd": 250, "un": "g", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "1/3 da jarra", "ml_g": "400 g", "qtd": 400, "un": "g", "corredor": "Gelo & Congelados"}], "passos": ["Coloque as frutas picadas no fundo de uma jarra grande e cubra com bastante gelo.", "Despeje a garrafa de vinho branco bem gelada sobre o gelo e as frutas.", "Complete com a água com gás (ou refrigerante de limão se preferir mais doce) e mexa devagar."], "dica_anfitriao": "Se usar vinho branco seco + água com gás, adicione 2 colheres de sopa de açúcar se os convidados preferirem drinks mais doces.", "substituicao": "Troque o vinho branco por espumante Brut para um Clericot de festa."}, {"id": "drink-47", "numero": 47, "categoria_id": "cat_06", "categoria_nome": "Drinks de Jarrão (6 a 10 Amigos)", "plano_start": false, "nome": "Sangria Espanhola de Jarra (8 Copos)", "subtitulo": "Vinho tinto com suco cítrico e frutas frescas que agrada todo o churrasco", "ocasioes": ["Churrasco", "Esquenta com amigos", "Para Galera / Jarrão"], "copo": "Jarra de 1,5 L (serve 6 a 8 taças)", "utensilio": "Jarra e Colher", "tempo_min": 3, "rendimento": "1 jarra (1,5 L • 8 taças)", "custo_bar": 175.0, "custo_casa": 38.0, "tags_geladeira": ["vinho tinto", "suco de laranja", "água com gás", "laranja", "maçã", "gelo"], "ingredientes": [{"chave": "vinho tinto", "nome": "Vinho tinto jovem (1 garrafa)", "medida_caseira": "1 garrafa (750 ml)", "ml_g": "750 ml", "qtd": 750, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de laranja", "nome": "Suco de laranja gelado", "medida_caseira": "1 copo americano", "ml_g": "200 ml", "qtd": 200, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "água com gás", "nome": "Refrigerante de limão ou água com gás", "medida_caseira": "1 copo americano", "ml_g": "200 ml", "qtd": 200, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "maçã", "nome": "Maçã em cubos + 1 laranja fatiada", "medida_caseira": "1 maçã + 1 laranja", "ml_g": "250 g", "qtd": 250, "un": "g", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "1/3 da jarra", "ml_g": "400 g", "qtd": 400, "un": "g", "corredor": "Gelo & Congelados"}], "passos": ["Pique a maçã e fatiar a laranja colocando direto na jarra com 1/3 de gelo.", "Despeje o vinho tinto gelado e o suco de laranja, mexendo para integrar.", "Complete com o refrigerante de limão (ou água com gás) na hora de levar à mesa."], "dica_anfitriao": "Um pau de canela dentro da jarra traz o toque autêntico dos bares de Madri.", "substituicao": "Pode colocar 50 ml de rum ouro ou conhaque se quiser a sangria mais encorpada."}, {"id": "drink-48", "numero": 48, "categoria_id": "cat_06", "categoria_nome": "Drinks de Jarrão (6 a 10 Amigos)", "plano_start": false, "nome": "Jarra de Gin Tônica Tropical (6 a 8 Amigos)", "subtitulo": "Abastece a mesa inteira em 2 minutos com maracujá e limão", "ocasioes": ["Churrasco", "Esquenta com amigos", "Para Galera / Jarrão"], "copo": "Jarra de 1,5 L (serve 6 a 8 copos)", "utensilio": "Jarra e Colher", "tempo_min": 3, "rendimento": "1 jarra (1,5 L • 7 copos)", "custo_bar": 220.0, "custo_casa": 46.0, "tags_geladeira": ["gin", "água tônica", "maracujá", "limão taiti", "gelo"], "ingredientes": [{"chave": "gin", "nome": "Gin seco", "medida_caseira": "1,5 copo americano", "ml_g": "300 ml", "qtd": 300, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "água tônica", "nome": "Água tônica bem gelada (3 latas)", "medida_caseira": "3 latas (350 ml cada)", "ml_g": "1050 ml", "qtd": 1050, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "maracujá", "nome": "Polpa de 2 maracujás grandes", "medida_caseira": "2 unidades", "ml_g": "120 g", "qtd": 120, "un": "g", "corredor": "Hortifruti"}, {"chave": "limão taiti", "nome": "2 limões Taiti fatiados em rodelas", "medida_caseira": "2 unidades", "ml_g": "2 unid.", "qtd": 2, "un": "un", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "1/3 da jarra", "ml_g": "400 g", "qtd": 400, "un": "g", "corredor": "Gelo & Congelados"}], "passos": ["Coloque a polpa dos maracujás e as rodelas de limão no fundo da jarra e adicione o gelo.", "Despeje os 300 ml de gin e mexa por 10 segundos.", "Abra as latas de tônica geladas e despeje devagar pela lateral da jarra; sirva em copos com mais gelo."], "dica_anfitriao": "Só adicione a tônica minutos antes de servir para não perder a carbonatação.", "substituicao": "Troque o maracujá por 1/2 caixinha de morangos fatiados + hortelã."}, {"id": "drink-49", "numero": 49, "categoria_id": "cat_06", "categoria_nome": "Drinks de Jarrão (6 a 10 Amigos)", "plano_start": false, "nome": "Ponche de Espumante & Morango (8 Copos)", "subtitulo": "Brilho festivo com espumante, suco de abacaxi e frutas frescas", "ocasioes": ["Esquenta com amigos", "Churrasco", "Para Galera / Jarrão"], "copo": "Jarra de 1,5 L (serve 8 taças)", "utensilio": "Jarra e Colher", "tempo_min": 3, "rendimento": "1 jarra (1,5 L • 8 taças)", "custo_bar": 195.0, "custo_casa": 44.0, "tags_geladeira": ["espumante", "suco de abacaxi", "morango", "hortelã", "gelo"], "ingredientes": [{"chave": "espumante", "nome": "Espumante Moscatel ou Brut (1 garrafa)", "medida_caseira": "1 garrafa (750 ml)", "ml_g": "750 ml", "qtd": 750, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de abacaxi", "nome": "Suco de abacaxi ou pêssego gelado", "medida_caseira": "2 copos americanos", "ml_g": "400 ml", "qtd": 400, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "morango", "nome": "Morangos fatiados", "medida_caseira": "1/2 caixinha", "ml_g": "120 g", "qtd": 120, "un": "g", "corredor": "Hortifruti"}, {"chave": "hortelã", "nome": "Ramos de hortelã", "medida_caseira": "1 ramo grande", "ml_g": "10 folhas", "qtd": 10, "un": "folhas", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Gelo em cubos", "medida_caseira": "1/3 da jarra", "ml_g": "400 g", "qtd": 400, "un": "g", "corredor": "Gelo & Congelados"}], "passos": ["Na jarra, coloque os morangos fatiados, a hortelã e bastante gelo.", "Despeje o suco de abacaxi gelado primeiro.", "Complete lentamente com a garrafa de espumante gelada e mexa apenas 1 vez."], "dica_anfitriao": "Com espumante Moscatel fica suavemente doce; com Brut fica refrescante e seco.", "substituicao": "Suco de laranja também combina perfeitamente (estilo Mimosa de Jarra)."}, {"id": "drink-50", "numero": 50, "categoria_id": "cat_06", "categoria_nome": "Drinks de Jarrão (6 a 10 Amigos)", "plano_start": false, "nome": "Jarrão de Caipirinha & Hortelã (8 Copos)", "subtitulo": "Acaba com o trabalho de fazer caipirinha uma por uma no churrasco", "ocasioes": ["Churrasco", "Esquenta com amigos", "Para Galera / Jarrão"], "copo": "Jarra de 1,5 L (serve 8 copos)", "utensilio": "Jarra e Colher de Pau", "tempo_min": 3, "rendimento": "1 jarra (1,3 L • 8 copos)", "custo_bar": 190.0, "custo_casa": 29.0, "tags_geladeira": ["cachaça", "limão taiti", "açúcar", "hortelã", "gelo"], "ingredientes": [{"chave": "cachaça", "nome": "Cachaça prata ou ouro", "medida_caseira": "2 copos americanos", "ml_g": "400 ml", "qtd": 400, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Limões Taiti (5 em suco + 2 em rodelas)", "medida_caseira": "7 unidades", "ml_g": "7 unid.", "qtd": 7, "un": "un", "corredor": "Hortifruti"}, {"chave": "açúcar", "nome": "Açúcar refinado ou demerara", "medida_caseira": "6 colheres de sopa", "ml_g": "90 g", "qtd": 90, "un": "g", "corredor": "Mercearia"}, {"chave": "hortelã", "nome": "Folhas de hortelã (opcional)", "medida_caseira": "12 folhas", "ml_g": "1 ramo", "qtd": 12, "un": "folhas", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Bastante gelo", "medida_caseira": "1/2 jarra", "ml_g": "500 g", "qtd": 500, "un": "g", "corredor": "Gelo & Congelados"}], "passos": ["Esprema 5 limões na jarra (sem esmagar as cascas para não amargar depois de 15 minutos!) e misture com o açúcar até dissolver.", "Adicione os 2 limões em rodelas finas, a hortelã e encha metade da jarra com gelo.", "Despeje a cachaça, mexa bem por 15 segundos e sirva em copos com mais gelo."], "dica_anfitriao": "O segredo do jarrão que não amarga: esprema os limões do caldo e use apenas 2 limões em rodelas para decorar.", "substituicao": "Troque cachaça por vodka para Jarrão de Caipiroska."}, {"id": "drink-51", "numero": 51, "categoria_id": "cat_06", "categoria_nome": "Drinks de Jarrão (6 a 10 Amigos)", "plano_start": false, "nome": "Jarra de Aperol Spritz de Varanda (7 Taças)", "subtitulo": "Porção coletiva do clássico italiano sem perder o gás na mesa", "ocasioes": ["Esquenta com amigos", "Churrasco", "Para Galera / Jarrão"], "copo": "Jarra de 1,5 L (serve 7 taças)", "utensilio": "Jarra e Colher", "tempo_min": 3, "rendimento": "1 jarra (1,4 L • 7 taças)", "custo_bar": 250.0, "custo_casa": 54.0, "tags_geladeira": ["aperol", "espumante", "água com gás", "laranja", "gelo"], "ingredientes": [{"chave": "espumante", "nome": "Espumante Brut bem gelado (1 garrafa)", "medida_caseira": "1 garrafa (750 ml)", "ml_g": "750 ml", "qtd": 750, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "aperol", "nome": "Aperol", "medida_caseira": "2 copos americanos", "ml_g": "400 ml", "qtd": 400, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "água com gás", "nome": "Água com gás gelada", "medida_caseira": "1 copo americano", "ml_g": "200 ml", "qtd": 200, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "laranja", "nome": "Laranjas Bahia em meias rodelas", "medida_caseira": "2 unidades", "ml_g": "2 unid.", "qtd": 2, "un": "un", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "1/3 da jarra", "ml_g": "400 g", "qtd": 400, "un": "g", "corredor": "Gelo & Congelados"}], "passos": ["Encha 1/3 da jarra com gelo e intercale as fatias de laranja.", "Despeje o espumante gelado e em seguida o Aperol.", "Finalize com a água com gás e dê 2 voltas suaves com a colher antes de servir."], "dica_anfitriao": "Coloque 2 cubos de gelo em cada taça individual também para manter gelado até o último gole.", "substituicao": "Use vinho branco frisante seco se quiser baixar ainda mais o custo."}, {"id": "drink-52", "numero": 52, "categoria_id": "cat_06", "categoria_nome": "Drinks de Jarrão (6 a 10 Amigos)", "plano_start": false, "nome": "Jarrão Sex on the Beach de Churrasco (8 Copos)", "subtitulo": "Fácil, frutado e o primeiro a acabar em festas de fim de semana", "ocasioes": ["Churrasco", "Esquenta com amigos", "Para Galera / Jarrão"], "copo": "Jarra de 1,5 L (serve 8 copos)", "utensilio": "Jarra e Colher", "tempo_min": 3, "rendimento": "1 jarra (1,5 L • 8 copos)", "custo_bar": 210.0, "custo_casa": 39.0, "tags_geladeira": ["vodka", "suco de pêssego", "suco de laranja", "groselha", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka", "medida_caseira": "1,5 copo americano", "ml_g": "300 ml", "qtd": 300, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de pêssego", "nome": "Néctar de pêssego gelado", "medida_caseira": "2 copos americanos", "ml_g": "400 ml", "qtd": 400, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de laranja", "nome": "Suco de laranja gelado", "medida_caseira": "3 copos americanos", "ml_g": "600 ml", "qtd": 600, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "groselha", "nome": "Groselha ou suco de cranberry", "medida_caseira": "6 colheres de sopa", "ml_g": "90 ml", "qtd": 90, "un": "ml", "corredor": "Mercearia"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "1/3 da jarra", "ml_g": "400 g", "qtd": 400, "un": "g", "corredor": "Gelo & Congelados"}], "passos": ["Encha 1/3 da jarra com gelo em cubos.", "Despeje a vodka, o néctar de pêssego e o suco de laranja; misture por 10 segundos.", "Adicione a groselha pela lateral para criar efeito degradê na jarra."], "dica_anfitriao": "Corte 1 laranja e 1 pêssego em fatias para deixar dentro da jarra e elevar o visual.", "substituicao": "Pode usar suco de manga no lugar do pêssego."}, {"id": "drink-53", "numero": 53, "categoria_id": "cat_06", "categoria_nome": "Drinks de Jarrão (6 a 10 Amigos)", "plano_start": false, "nome": "Sangria Branca de Abacaxi & Uva (8 Copos)", "subtitulo": "Leve, frutada e menos doce que o clericot com refrigerante", "ocasioes": ["Churrasco", "Esquenta com amigos", "Para Galera / Jarrão"], "copo": "Jarra de 1,5 L (serve 8 taças)", "utensilio": "Jarra e Colher", "tempo_min": 3, "rendimento": "1 jarra (1,5 L • 8 taças)", "custo_bar": 185.0, "custo_casa": 39.0, "tags_geladeira": ["vinho branco", "suco de abacaxi", "uva verde", "água com gás", "gelo"], "ingredientes": [{"chave": "vinho branco", "nome": "Vinho branco seco gelado (1 garrafa)", "medida_caseira": "1 garrafa (750 ml)", "ml_g": "750 ml", "qtd": 750, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "suco de abacaxi", "nome": "Suco de abacaxi integral gelado", "medida_caseira": "1,5 copo americano", "ml_g": "300 ml", "qtd": 300, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "água com gás", "nome": "Água com gás gelada", "medida_caseira": "1 copo americano", "ml_g": "200 ml", "qtd": 200, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "uva verde", "nome": "Uvas verdes cortadas ao meio + pedaços de abacaxi", "medida_caseira": "1 cacho pequeno", "ml_g": "200 g", "qtd": 200, "un": "g", "corredor": "Hortifruti"}, {"chave": "gelo", "nome": "Cubos de gelo", "medida_caseira": "1/3 da jarra", "ml_g": "400 g", "qtd": 400, "un": "g", "corredor": "Gelo & Congelados"}], "passos": ["Coloque as uvas verdes cortadas e os cubos de abacaxi no fundo da jarra com gelo.", "Despeje o vinho branco gelado e o suco de abacaxi.", "Complete com água com gás, mexa delicadamente e sirva com algumas uvas em cada taça."], "dica_anfitriao": "Congelar as uvas antes de pôr na jarra gela o drink sem diluir o vinho.", "substituicao": "Adicione 2 ramos de hortelã para perfumar a jarra."}, {"id": "drink-54", "numero": 54, "categoria_id": "cat_06", "categoria_nome": "Drinks de Jarrão (6 a 10 Amigos)", "plano_start": false, "nome": "Jarrão Moscow Mule de Galera (7 Copos)", "subtitulo": "Todo mundo ama Moscow Mule — agora pronto para servir 7 pessoas de uma vez", "ocasioes": ["Esquenta com amigos", "Churrasco", "Para Galera / Jarrão"], "copo": "Jarra de 1,5 L (serve 7 copos)", "utensilio": "Jarra e Colher", "tempo_min": 3, "rendimento": "1 jarra (1,3 L • 7 copos)", "custo_bar": 230.0, "custo_casa": 45.0, "tags_geladeira": ["vodka", "limão taiti", "gengibre", "mel", "água com gás", "gelo"], "ingredientes": [{"chave": "vodka", "nome": "Vodka", "medida_caseira": "1,5 copo americano", "ml_g": "300 ml", "qtd": 300, "un": "ml", "corredor": "Destilados & Bebidas"}, {"chave": "limão taiti", "nome": "Suco de limão Taiti fresco (5 limões)", "medida_caseira": "3/4 de copo americano", "ml_g": "150 ml", "qtd": 150, "un": "ml", "corredor": "Hortifruti"}, {"chave": "gengibre", "nome": "Gengibre fresco ralado", "medida_caseira": "2 colheres de sopa", "ml_g": "25 g", "qtd": 25, "un": "g", "corredor": "Hortifruti"}, {"chave": "mel", "nome": "Mel ou açúcar demerara", "medida_caseira": "4 colheres de sopa", "ml_g": "60 ml", "qtd": 60, "un": "ml", "corredor": "Mercearia"}, {"chave": "água com gás", "nome": "Água com gás bem gelada (2 garrafas de 500 ml)", "medida_caseira": "4 copos americanos", "ml_g": "800 ml", "qtd": 800, "un": "ml", "corredor": "Destilados & Bebidas"}], "passos": ["Misture bem o gengibre ralado, o mel e o suco de limão no fundo da jarra até dissolver (coe por uma peneira se não quiser fiapos).", "Encha metade da jarra com gelo e despeje a vodka.", "Complete com água com gás gelada na hora de servir e decore com rodelas de limão."], "dica_anfitriao": "Se servir com um pouco de creme de leite batido com limão por cima de cada copo, fica idêntico ao de bar.", "substituicao": "Use Ginger Ale no lugar da água com gás e reduza o mel pela metade."}]};
+
+    let state = {
+      scale: 1,
+      search: '',
+      category: 'all',
+      occasion: 'all',
+      onlyFavs: false,
+      fridge: new Set(),
+      favs: new Set(JSON.parse(localStorage.getItem('bdb_favs') || '[]')),
+      shoppingDrinks: new Set(JSON.parse(localStorage.getItem('bdb_shop_drinks') || '[]')),
+      checkedItems: JSON.parse(localStorage.getItem('bdb_shop_checks') || '{}'),
+      hostChecks: JSON.parse(localStorage.getItem('bdb_host_checks') || '{}'),
+      menuSelection: new Set(JSON.parse(localStorage.getItem('bdb_menu_sel') || '["drink-01","drink-03","drink-05","drink-12"]'))
+    };
+
+    const FRIDGE_ITEMS = [
+      'limão taiti', 'limão siciliano', 'gin', 'vodka', 'cachaça', 'rum branco', 'whisky', 'tequila',
+      'água tônica', 'água com gás', 'espumante', 'vinho branco', 'vinho tinto', 'aperol', 'campari',
+      'maracujá', 'morango', 'laranja', 'melancia', 'abacaxi', 'uva verde', 'hortelã', 'alecrim',
+      'manjericão', 'gengibre', 'café', 'leite condensado', 'creme de leite', 'leite de coco',
+      'açúcar', 'mel', 'rapadura', 'paçoca', 'suco de laranja', 'suco de abacaxi', 'groselha'
+    ];
+
+    const OCCASIONS = ['all', 'Encontro a dois', 'Churrasco', 'Esquenta com amigos', 'Sem álcool', 'Para Galera / Jarrão'];
+
+    function initFiltersUI() {
+      // Occasions
+      const occEl = document.getElementById('occasion-chips');
+      occEl.innerHTML = OCCASIONS.map(o => `
+        <button onclick="setOccasion('${o}')" data-occ="${o}" class="occ-chip px-3 py-1.5 rounded-full text-[11px] font-semibold border border-white/15 bg-[#181818] text-gray-300 ${o === 'all' ? 'chip-active' : ''}">
+          ${o === 'all' ? 'Todas as Ocasiões' : o}
+        </button>
+      `).join('');
+
+      // Categories
+      const catEl = document.getElementById('category-chips');
+      const catButtons = [{ id: 'all', nome: 'Todas (54)' }, ...DB.categorias.map(c => ({ id: c.id, nome: `0${c.numero}. ${c.nome.split(' ')[0]} (${c.numero === 6 ? 'Jarrão' : c.numero === 5 ? 'Zero' : '9'})` }))];
+      catEl.innerHTML = [{ id: 'all', label: 'Todas (54)' }, ...DB.categorias.map(c => ({ id: c.id, label: `0${c.numero} · ${c.nome}` }))].map(c => `
+        <button onclick="setCategory('${c.id}')" data-cat="${c.id}" class="cat-chip px-3 py-1.5 rounded-xl text-[11px] font-semibold border border-white/15 bg-[#181818] text-gray-300 whitespace-nowrap ${c.id === 'all' ? 'chip-active' : ''}">
+          ${c.label}
+        </button>
+      `).join('');
+
+      // Fridge
+      const frEl = document.getElementById('fridge-chips');
+      frEl.innerHTML = FRIDGE_ITEMS.map(item => `
+        <button onclick="toggleFridge('${item}')" data-fridge="${item}" class="fridge-chip px-2.5 py-1 rounded-lg text-[11px] border border-white/10 bg-[#181818] text-gray-300 hover:border-[#FF4500]/50 capitalize">
+          ${item}
+        </button>
+      `).join('');
+    }
+
+    function setOccasion(occ) {
+      state.occasion = occ;
+      document.querySelectorAll('.occ-chip').forEach(b => b.classList.toggle('chip-active', b.dataset.occ === occ));
+      applyFilters();
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-chip').forEach(b => b.classList.toggle('chip-active', b.dataset.cat === cat));
+      applyFilters();
+    }
+
+    function toggleOnlyFavs() {
+      state.onlyFavs = !state.onlyFavs;
+      document.getElementById('btn-only-favs').classList.toggle('chip-active', state.onlyFavs);
+      applyFilters();
+    }
+
+    function toggleFridge(item) {
+      if (state.fridge.has(item)) state.fridge.delete(item);
+      else state.fridge.add(item);
+      document.querySelectorAll('.fridge-chip').forEach(b => b.classList.toggle('chip-active', state.fridge.has(b.dataset.fridge)));
+      const clearBtn = document.getElementById('btn-clear-fridge');
+      document.getElementById('fridge-selected-count').textContent = state.fridge.size;
+      clearBtn.classList.toggle('hidden', state.fridge.size === 0);
+      applyFilters();
+    }
+
+    function clearFridge() {
+      state.fridge.clear();
+      document.querySelectorAll('.fridge-chip').forEach(b => b.classList.remove('chip-active'));
+      document.getElementById('btn-clear-fridge').classList.add('hidden');
+      applyFilters();
+    }
+
+    function setScale(s) {
+      state.scale = s;
+      document.querySelectorAll('.scale-btn').forEach(b => {
+        b.classList.remove('bg-[#FF4500]', 'text-white');
+        b.classList.add('text-gray-300');
+      });
+      const act = document.getElementById(`scale-btn-${s}`);
+      if (act) { act.classList.add('bg-[#FF4500]', 'text-white'); act.classList.remove('text-gray-300'); }
+      document.getElementById('scale-status-label').textContent = s === 1 ? 'Escala: 1x (Porção Individual)' : `Escala: ${s}x (${s} porções)`;
+      applyFilters();
+    }
+
+    function formatScaledQty(ing, scale) {
+      if (scale === 1) return `${ing.medida_caseira} (${ing.ml_g})`;
+      const total = ing.qtd * scale;
+      const fmt = Number.isInteger(total) ? total : total.toFixed(1);
+      if (ing.un === 'ml' && total >= 100) {
+        const copos = (total / 190).toFixed(1).replace('.0', '');
+        return `${fmt} ml (~${copos} copo amer.)`;
+      }
+      return `${fmt} ${ing.un}`;
+    }
+
+    function getDrinkImage(r) {
+      const num = String(r.numero).padStart(2, '0');
+      return `img/drinks/drink_${num}.webp`;
+    }
+    function getCategoryImage(catId) {
+      const cat = DB.categorias.find(c => c.id === catId);
+      return cat ? cat.imagem : 'img/cat_01_classicos_bar.webp';
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      let list = DB.receitas.map(r => {
+        // Compute fridge match
+        const keys = r.ingredientes.map(i => i.chave).filter(k => k !== 'gelo');
+        let matched = 0;
+        let missing = [];
+        if (state.fridge.size > 0) {
+          keys.forEach(k => {
+            if (state.fridge.has(k)) matched++;
+            else missing.push(k);
+          });
+        }
+        return { ...r, _matched: matched, _totalKeys: keys.length, _missing: missing };
+      });
+
+      list = list.filter(r => {
+        if (state.category !== 'all' && r.categoria_id !== state.category) return false;
+        if (state.occasion !== 'all' && !r.ocasioes.includes(state.occasion)) return false;
+        if (state.onlyFavs && !state.favs.has(r.id)) return false;
+        if (q) {
+          const hay = (r.nome + ' ' + r.subtitulo + ' ' + r.ingredientes.map(i => i.nome).join(' ')).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (state.fridge.size > 0 && r._matched === 0) return false;
+        return true;
+      });
+
+      if (state.fridge.size > 0) {
+        list.sort((a, b) => (a._missing.length - b._missing.length) || (b._matched - a._matched));
+      }
+
+      document.getElementById('results-count').textContent = list.length;
+      document.getElementById('fav-count').textContent = state.favs.size;
+      renderRecipes(list);
+    }
+
+    function renderRecipes(list) {
+      const grid = document.getElementById('recipes-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full bg-[#111111] border border-white/10 rounded-2xl p-8 text-center text-sm text-gray-400">Nenhum drink encontrado com esses filtros. Experimente limpar a busca ou selecionar mais itens da geladeira.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(r => {
+        const isFav = state.favs.has(r.id);
+        const inList = state.shoppingDrinks.has(r.id);
+        const eco = (r.custo_bar - r.custo_casa).toFixed(2);
+        let fridgeBadge = '';
+        if (state.fridge.size > 0) {
+          if (r._missing.length === 0) {
+            fridgeBadge = `<span class="inline-block bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono px-2 py-0.5 rounded-full">✓ VOCÊ JÁ TEM TUDO!</span>`;
+          } else {
+            fridgeBadge = `<span class="inline-block bg-[#FF4500]/15 border border-[#FF4500]/40 text-[#ffe0e0] text-[10px] font-mono px-2 py-0.5 rounded-full">Falta: ${r._missing.join(', ')}</span>`;
+          }
+        }
+
+        return `
+        <article class="bg-[#111111] border border-white/10 hover:border-[#FF4500]/45 transition-colors rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-36 bg-black overflow-hidden">
+              <img src="${getDrinkImage(r)}" onerror="this.onerror=null;this.src='${getCategoryImage(r.categoria_id)}'" decoding="async" alt="${r.nome}" class="w-full h-full object-cover opacity-85" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/30 to-transparent"></div>
+              <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] bg-black/75 backdrop-blur-sm text-[#ffe0e0] border border-white/15 px-2.5 py-0.5 rounded-full">
+                  #${String(r.numero).padStart(2,'0')} · ${r.tempo_min} MIN · ${r.ingredientes.length} ITENS
+                </span>
+                <button onclick="toggleFav('${r.id}')" class="w-8 h-8 rounded-full bg-black/70 border border-white/15 flex items-center justify-center ${isFav ? 'text-[#FF4500]' : 'text-gray-400'}">
+                  <iconify-icon icon="${isFav ? 'lucide:star' : 'lucide:star'}" class="text-sm"></iconify-icon>
+                </button>
+              </div>
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-end justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-mono text-[#FF4500] block">${r.categoria_nome}</span>
+                  <h3 class="font-serif text-lg font-bold text-white leading-tight">${r.nome}</h3>
+                </div>
+                <div class="text-right font-mono bg-black/80 border border-[#FF4500]/40 rounded-lg px-2 py-1 flex-shrink-0">
+                  <span class="text-[9px] text-red-400 line-through block">Bar R$ ${r.custo_bar.toFixed(0)}</span>
+                  <strong class="text-xs text-emerald-400">R$ ${r.custo_casa.toFixed(2)}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[11px] text-gray-400">${r.subtitulo}</span>
+                ${fridgeBadge}
+              </div>
+
+              <div class="bg-[#181818] border border-white/10 rounded-xl p-3 space-y-1.5">
+                <div class="flex justify-between items-center text-[10px] font-mono text-[#FF4500] uppercase">
+                  <span>Ingredientes (${state.scale}x)</span>
+                  <span class="text-gray-400">Economia R$ ${eco}/copo</span>
+                </div>
+                <ul class="text-xs space-y-1">
+                  ${r.ingredientes.map(ing => `
+                    <li class="flex justify-between gap-2 border-b border-white/5 pb-1 last:border-0 last:pb-0">
+                      <span class="text-gray-200">${ing.nome}</span>
+                      <span class="font-mono text-[11px] text-[#ffe0e0] text-right flex-shrink-0">${formatScaledQty(ing, state.scale)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <div class="text-[11px] text-gray-400 flex flex-wrap gap-x-3 gap-y-1">
+                <span>🥃 <strong class="text-gray-200">${r.copo}</strong></span>
+                <span>🧰 <strong class="text-gray-200">${r.utensilio}</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-1 flex items-center gap-2">
+            <button onclick="openQuickPrep('${r.id}')" class="flex-1 bg-[#FF4500] hover:bg-[#e03d00] text-white text-xs font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+              <iconify-icon icon="lucide:zap"></iconify-icon>
+              <span>Modo Preparo Rápido</span>
+            </button>
+            <button onclick="toggleShoppingDrink('${r.id}')" class="px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 ${inList ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300' : 'bg-[#181818] border-white/15 text-gray-200 hover:border-[#FF4500]'}">
+              <iconify-icon icon="${inList ? 'lucide:check' : 'lucide:plus'}"></iconify-icon>
+              <span>${inList ? 'Na Lista' : 'Lista'}</span>
+            </button>
+          </div>
+        </article>
+        `;
+      }).join('');
+    }
+
+    function toggleFav(id) {
+      if (state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+      localStorage.setItem('bdb_favs', JSON.stringify([...state.favs]));
+      applyFilters();
+    }
+
+    function toggleShoppingDrink(id) {
+      if (state.shoppingDrinks.has(id)) state.shoppingDrinks.delete(id); else state.shoppingDrinks.add(id);
+      localStorage.setItem('bdb_shop_drinks', JSON.stringify([...state.shoppingDrinks]));
+      updateShoppingListUI();
+      applyFilters();
+    }
+
+    function clearShoppingList() {
+      state.shoppingDrinks.clear();
+      state.checkedItems = {};
+      localStorage.setItem('bdb_shop_drinks', '[]');
+      localStorage.setItem('bdb_shop_checks', '{}');
+      updateShoppingListUI();
+      applyFilters();
+    }
+
+    function toggleShopCheck(key) {
+      state.checkedItems[key] = !state.checkedItems[key];
+      localStorage.setItem('bdb_shop_checks', JSON.stringify(state.checkedItems));
+      updateShoppingListUI();
+    }
+
+    function updateShoppingListUI() {
+      document.getElementById('header-list-count').textContent = state.shoppingDrinks.size;
+      const pillsEl = document.getElementById('selected-drinks-pills');
+      const listEl = document.getElementById('shopping-list-container');
+
+      const selected = DB.receitas.filter(r => state.shoppingDrinks.has(r.id));
+      if (!selected.length) {
+        pillsEl.innerHTML = '';
+        listEl.innerHTML = `<div class="bg-[#181818] border border-white/10 rounded-xl p-5 text-center text-xs text-gray-400">Nenhum drink selecionado ainda. Toque em <strong>"+ Lista"</strong> em qualquer drink para gerar sua lista de mercado automática!</div>`;
+        return;
+      }
+
+      pillsEl.innerHTML = selected.map(r => `
+        <span class="inline-flex items-center gap-1.5 bg-[#181818] border border-[#FF4500]/35 text-[#ffe0e0] text-[11px] px-2.5 py-1 rounded-full">
+          ${r.nome}
+          <button onclick="toggleShoppingDrink('${r.id}')" class="text-gray-400 hover:text-white">✕</button>
+        </span>
+      `).join('');
+
+      // Group by aisle
+      const groups = {};
+      selected.forEach(r => {
+        r.ingredientes.forEach(ing => {
+          const aisle = ing.corredor || 'Outros';
+          if (!groups[aisle]) groups[aisle] = {};
+          const k = ing.chave;
+          if (!groups[aisle][k]) {
+            groups[aisle][k] = { nome: ing.nome, drinks: new Set(), qtdTotal: 0, un: ing.un };
+          }
+          groups[aisle][k].drinks.add(r.nome);
+          groups[aisle][k].qtdTotal += ing.qtd * state.scale;
+        });
+      });
+
+      listEl.innerHTML = Object.entries(groups).map(([aisle, items]) => `
+        <div class="bg-[#181818] border border-white/10 rounded-xl p-3.5 space-y-2">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-[#FF4500]">${aisle}</div>
+          ${Object.entries(items).map(([k, info]) => {
+            const checked = !!state.checkedItems[k];
+            const qtdStr = Number.isInteger(info.qtdTotal) ? info.qtdTotal : info.qtdTotal.toFixed(1);
+            return `
+            <label class="flex items-start gap-2.5 text-xs cursor-pointer py-1 border-b border-white/5 last:border-0">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleShopCheck('${k}')" class="mt-0.5 accent-[#FF4500] w-4 h-4 rounded" />
+              <div class="flex-1 ${checked ? 'line-through text-gray-500' : 'text-gray-200'}">
+                <div class="flex justify-between gap-2">
+                  <strong class="capitalize">${k}</strong>
+                  <span class="font-mono text-[#ffe0e0]">~${qtdStr} ${info.un}</span>
+                </div>
+                <span class="text-[10px] text-gray-500">Para: ${[...info.drinks].join(', ')}</span>
+              </div>
+            </label>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function copyShoppingList() {
+      const selected = DB.receitas.filter(r => state.shoppingDrinks.has(r.id));
+      if (!selected.length) return;
+      let txt = `🍹 *LISTA BAR DE BOLSO (${selected.length} drinks · escala ${state.scale}x)*\n\n`;
+      const itemsMap = {};
+      selected.forEach(r => r.ingredientes.forEach(ing => {
+        if (!itemsMap[ing.chave]) itemsMap[ing.chave] = { qtd: 0, un: ing.un, aisle: ing.corredor };
+        itemsMap[ing.chave].qtd += ing.qtd * state.scale;
+      }));
+      Object.entries(itemsMap).forEach(([k, v]) => {
+        txt += `☐ ${k} (${Number.isInteger(v.qtd) ? v.qtd : v.qtd.toFixed(1)} ${v.un})\n`;
+      });
+      navigator.clipboard?.writeText(txt);
+      const lbl = document.getElementById('copy-list-label');
+      lbl.textContent = '✓ Lista Copiada!';
+      setTimeout(() => lbl.textContent = 'Copiar Lista Completa para WhatsApp', 2000);
+    }
+
+    // Modo Preparo Rápido
+    let qpInterval = null;
+    let qpSeconds = 180;
+
+    function openQuickPrep(id) {
+      const r = DB.receitas.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('qp-cat').textContent = `DRINK #${String(r.numero).padStart(2,'0')} · ${r.categoria_nome}`;
+      document.getElementById('qp-title').textContent = r.nome;
+      document.getElementById('qp-copo').textContent = `🥃 ${r.copo}`;
+      document.getElementById('qp-utensilio').textContent = `🧰 ${r.utensilio}`;
+      document.getElementById('qp-cost').textContent = `R$ ${r.custo_casa.toFixed(2)}/copo (Bar: R$ ${r.custo_bar.toFixed(0)})`;
+      document.getElementById('qp-scale-badge').textContent = `${state.scale}x`;
+      document.getElementById('qp-tip').textContent = r.dica_anfitriao;
+      document.getElementById('qp-sub').textContent = r.substituicao;
+
+      document.getElementById('qp-ingredients').innerHTML = r.ingredientes.map(ing => `
+        <li class="flex justify-between items-center gap-3 border-b border-white/10 pb-2 last:border-0 last:pb-0">
+          <span class="text-white font-medium">${ing.nome}</span>
+          <strong class="font-mono text-[#FF4500] text-right">${formatScaledQty(ing, state.scale)}</strong>
+        </li>
+      `).join('');
+
+      document.getElementById('qp-steps').innerHTML = r.passos.map((p, idx) => `
+        <label class="flex items-start gap-3.5 bg-[#111111] border border-white/15 rounded-2xl p-4 cursor-pointer hover:border-[#FF4500]/50">
+          <input type="checkbox" class="mt-1 w-5 h-5 accent-[#FF4500] flex-shrink-0" />
+          <div>
+            <span class="text-[10px] font-mono uppercase text-[#FF4500] block mb-0.5">Etapa ${idx + 1} de 3</span>
+            <p class="text-sm sm:text-base text-white leading-relaxed">${p}</p>
+          </div>
+        </label>
+      `).join('');
+
+      resetQpTimer();
+      const modal = document.getElementById('quick-prep-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {});
+    }
+
+    function closeQuickPrep() {
+      resetQpTimer();
+      const modal = document.getElementById('quick-prep-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleQpTimer() {
+      const btn = document.getElementById('qp-timer-btn');
+      if (qpInterval) {
+        clearInterval(qpInterval); qpInterval = null; btn.textContent = 'Continuar';
+        return;
+      }
+      btn.textContent = 'Pausar';
+      qpInterval = setInterval(() => {
+        if (qpSeconds <= 0) { clearInterval(qpInterval); qpInterval = null; btn.textContent = 'Pronto!'; return; }
+        qpSeconds--;
+        const m = String(Math.floor(qpSeconds / 60)).padStart(2, '0');
+        const s = String(qpSeconds % 60).padStart(2, '0');
+        document.getElementById('qp-timer-display').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function resetQpTimer() {
+      clearInterval(qpInterval); qpInterval = null; qpSeconds = 180;
+      document.getElementById('qp-timer-display').textContent = '03:00';
+      document.getElementById('qp-timer-btn').textContent = 'Iniciar';
+    }
+
+    // Calculadora de Economia
+    function updateEconomyCalc() {
+      const q = parseFloat(document.getElementById('calc-qtd').value);
+      const b = parseFloat(document.getElementById('calc-bar').value);
+      const c = parseFloat(document.getElementById('calc-casa').value);
+      document.getElementById('calc-val-qtd').textContent = `${q} drinks`;
+      document.getElementById('calc-val-bar').textContent = `R$ ${b}`;
+      document.getElementById('calc-val-casa').textContent = `R$ ${c.toFixed(2)}`;
+      const barMes = q * b * 4;
+      const casaMes = q * c * 4;
+      const ecoMes = barMes - casaMes;
+      document.getElementById('res-bar-mes').textContent = `R$ ${Math.round(barMes).toLocaleString('pt-BR')}`;
+      document.getElementById('res-casa-mes').textContent = `R$ ${Math.round(casaMes).toLocaleString('pt-BR')}`;
+      document.getElementById('res-eco-mes').textContent = `R$ ${Math.round(ecoMes).toLocaleString('pt-BR')}`;
+      document.getElementById('res-eco-ano').textContent = `Equivale a R$ ${Math.round(ecoMes * 12).toLocaleString('pt-BR')} economizados por ano`;
+    }
+
+    // Bônus 1: Conversor
+    function updateMeasureConv() {
+      const ml = parseFloat(document.getElementById('conv-ml').value);
+      document.getElementById('conv-ml-label').textContent = `${ml} ml`;
+      document.getElementById('conv-colher').textContent = `${(ml / 15).toFixed(1).replace('.0','')} colheres`;
+      document.getElementById('conv-copo').textContent = `${(ml / 190).toFixed(2)} copo`;
+      document.getElementById('conv-cha').textContent = `${(ml / 5).toFixed(0)} colheres`;
+    }
+
+    // Bônus 2: Substituições
+    const SUBS = {
+      siciliano: { troca: 'Limão Taiti + casca de laranja', regra: 'Use 20% menos limão Taiti (mais ácido) + 1 tira de casca de laranja para dar aroma floral.' },
+      tonica: { troca: 'Água com gás + limão (+ 1 col. chá Campari opcional)', regra: 'Para versão alcoólica seca ou sem álcool refrescante, mantém efervescência e leve amargor.' },
+      xarope: { troca: 'Açúcar refinado ou Mel diluído (2:1 em água)', regra: '15 ml xarope = 1 colher de sopa rasa de açúcar mexida antes no suco cítrico.' },
+      bitter: { troca: '1 col. chá de Campari ou pitada de cravo/canela', regra: 'Entrega a camada herbal amarga que corta a doçura em drinks como Fitzgerald e Old Fashioned.' },
+      cointreau: { troca: 'Suco de laranja fresco + casca torcida', regra: 'Troque 20 ml de licor por 25 ml de suco de laranja + casca torcida sobre o copo.' },
+      groselha: { troca: 'Geleia de morango ou suco de cranberry', regra: '1 col. sopa de geleia diluída em 1 col. de água dá cor rubi sem gosto artificial.' },
+      ginger: { troca: 'Gengibre ralado + mel + água com gás', regra: '1 col. chá de gengibre ralado + 1 col. sopa mel + 100 ml água com gás.' },
+      espumante: { troca: 'Vinho branco seco + água com gás', regra: 'Misture 70% vinho branco gelado com 30% água com gás na hora de servir.' },
+      hortela: { troca: 'Manjericão fresco ou Alecrim', regra: 'Manjericão combina com frutas vermelhas/maracujá; alecrim com gin e cítricos.' }
+    };
+    function showSubstitution() {
+      const k = document.getElementById('sub-select').value;
+      const s = SUBS[k];
+      document.getElementById('sub-result').innerHTML = `
+        <div class="text-[#FF4500] font-bold">Substitua por: ${s.troca}</div>
+        <p class="text-gray-300 leading-relaxed">${s.regra}</p>
+      `;
+    }
+
+    // Bônus 3: Checklist Anfitrião
+    const HOST_PRESETS = {
+      2: { gelo: '1 saco 2 kg (ou 3 formas)', garrafas: '1 garrafa base (sobra 60%)', mixers: '3 latas tônica/água c/ gás', frutas: '4 limões + 1 fruta', copos: '4 copos' },
+      6: { gelo: '1 saco de 5 kg + 1 p/ balde', garrafas: '2 garrafas base', mixers: '12 latas tônica + 2L gás', frutas: '12–15 limões + 2 frutas', copos: '12 copos' },
+      12: { gelo: '2 a 3 sacos de 5 kg', garrafas: '3 a 4 garrafas base', mixers: '24 latas tônica + 4L gás', frutas: '25–30 limões + 3 frutas', copos: '20 copos' }
+    };
+    const HOST_ITEMS = [
+      'Gelar tônica, água com gás e espumantes 2h antes',
+      'Cortar rodelas de limão/laranja em pote fechado',
+      'Separar colher de sopa + pote com tampa na bancada',
+      'Encher o copo inteiro de gelo antes do líquido'
+    ];
+    function setHostSize(n) {
+      document.querySelectorAll('.host-btn').forEach(b => {
+        b.classList.remove('bg-[#FF4500]', 'text-white');
+        b.classList.add('bg-[#181818]', 'text-gray-300');
+      });
+      const act = document.getElementById(`host-btn-${n}`);
+      if (act) { act.classList.add('bg-[#FF4500]', 'text-white'); act.classList.remove('bg-[#181818]', 'text-gray-300'); }
+      const p = HOST_PRESETS[n];
+      document.getElementById('host-quantities').innerHTML = `
+        <div class="flex justify-between"><span class="text-gray-400">Gelo:</span><strong class="text-white font-mono">${p.gelo}</strong></div>
+        <div class="flex justify-between"><span class="text-gray-400">Destilados:</span><strong class="text-white font-mono">${p.garrafas}</strong></div>
+        <div class="flex justify-between"><span class="text-gray-400">Mixers:</span><strong class="text-white font-mono">${p.mixers}</strong></div>
+        <div class="flex justify-between"><span class="text-gray-400">Frutas:</span><strong class="text-white font-mono">${p.frutas}</strong></div>
+        <div class="flex justify-between"><span class="text-gray-400">Copos:</span><strong class="text-[#ffe0e0] font-mono">${p.copos}</strong></div>
+      `;
+    }
+    function renderHostChecklist() {
+      document.getElementById('host-checklist').innerHTML = HOST_ITEMS.map((txt, i) => `
+        <label class="flex items-start gap-2 cursor-pointer text-gray-300">
+          <input type="checkbox" ${state.hostChecks[i] ? 'checked' : ''} onchange="toggleHostChk(${i})" class="mt-0.5 accent-[#FF4500]" />
+          <span>${txt}</span>
+        </label>
+      `).join('');
+    }
+    function toggleHostChk(i) {
+      state.hostChecks[i] = !state.hostChecks[i];
+      localStorage.setItem('bdb_host_checks', JSON.stringify(state.hostChecks));
+    }
+
+    // Cardápio da Casa
+    function renderGuestMenuSelector() {
+      const el = document.getElementById('guest-menu-preview');
+      el.innerHTML = DB.receitas.map(r => {
+        const sel = state.menuSelection.has(r.id);
+        return `
+        <button onclick="toggleMenuDrink('${r.id}')" class="text-left p-3 rounded-xl border transition-all ${sel ? 'bg-[#FF4500]/15 border-[#FF4500] text-white' : 'bg-[#181818] border-white/10 text-gray-400'}">
+          <div class="flex justify-between items-center text-[10px] font-mono">
+            <span class="text-[#FF4500]">#${String(r.numero).padStart(2,'0')}</span>
+            <span>${sel ? '✓ NO CARDÁPIO' : '+ INCLUIR'}</span>
+          </div>
+          <div class="font-serif font-bold text-sm text-white mt-0.5">${r.nome}</div>
+        </button>
+        `;
+      }).join('');
+    }
+    function toggleMenuDrink(id) {
+      if (state.menuSelection.has(id)) state.menuSelection.delete(id);
+      else if (state.menuSelection.size < 8) state.menuSelection.add(id);
+      localStorage.setItem('bdb_menu_sel', JSON.stringify([...state.menuSelection]));
+      renderGuestMenuSelector();
+    }
+    function openGuestMenuFullscreen() {
+      const items = DB.receitas.filter(r => state.menuSelection.has(r.id));
+      document.getElementById('guest-menu-fullscreen-items').innerHTML = items.map(r => `
+        <div class="bg-[#111111] border border-white/15 rounded-2xl p-5 flex justify-between items-center gap-4">
+          <div>
+            <span class="text-[10px] font-mono text-[#FF4500] uppercase">${r.categoria_nome}</span>
+            <h3 class="font-serif text-xl font-bold text-white">${r.nome}</h3>
+            <p class="text-xs text-gray-400 mt-1">${r.ingredientes.map(i => i.chave).join(' · ')}</p>
+          </div>
+          <button onclick="openQuickPrep('${r.id}')" class="bg-[#FF4500] text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex-shrink-0">Preparar</button>
+        </div>
+      `).join('');
+      document.getElementById('guest-menu-modal').classList.remove('hidden');
+    }
+
+    // Tabs
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      document.querySelectorAll('.tab-pill').forEach(b => b.classList.toggle('active', (b.getAttribute('onclick') || '').includes(id)));
+      document.querySelectorAll('.bnav-item').forEach(b => b.classList.toggle('active', b.id === `bnav-${id}`));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Splash
+    let introClosed = false;
+    function closeAppIntro() {
+      if (introClosed) return;
+      introClosed = true;
+      const s = document.getElementById('app-intro-splash');
+      if (s) { s.classList.add('opacity-0', 'pointer-events-none'); setTimeout(() => s.classList.add('hidden'), 500); }
+    }
+    function runIntro() {
+      const bar = document.getElementById('intro-progress-bar');
+      const pct = document.getElementById('intro-pct-text');
+      const txt = document.getElementById('intro-status-text');
+      [
+        { p: 45, t: 'Carregando 54 receitas...', d: 220 },
+        { p: 80, t: 'Calibrando filtro de geladeira...', d: 550 },
+        { p: 100, t: 'Bar pronto! 🍸', d: 900 }
+      ].forEach(s => setTimeout(() => {
+        if (introClosed) return;
+        bar.style.width = s.p + '%'; pct.textContent = s.p + '%'; txt.textContent = s.t;
+      }, s.d));
+      setTimeout(closeAppIntro, 1300);
+    }
+
+    // PWA Install
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+    document.getElementById('pwa-install-btn').addEventListener('click', () => {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      if (isIOS) {
+        document.getElementById('ios-install-modal').classList.remove('hidden');
+        document.getElementById('ios-install-modal').classList.add('flex');
+      } else if (deferredPrompt) {
+        deferredPrompt.prompt();
+      } else {
+        alert('No menu do seu navegador (⋮), toque em "Instalar aplicativo" ou "Adicionar à tela inicial".');
+      }
+    });
+    document.getElementById('ios-modal-close').addEventListener('click', () => {
+      document.getElementById('ios-install-modal').classList.add('hidden');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initFiltersUI();
+      applyFilters();
+      updateShoppingListUI();
+      updateEconomyCalc();
+      updateMeasureConv();
+      showSubstitution();
+      setHostSize(6);
+      renderHostChecklist();
+      renderGuestMenuSelector();
+      runIntro();
+    });
+  </script>
+</body>
+</html>
